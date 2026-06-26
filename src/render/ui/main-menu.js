@@ -24,7 +24,7 @@ export class MainMenu {
         });
         // Title
         const title = document.createElement('div');
-        title.textContent = 'VOXELCRAFT';
+        title.textContent = 'RAAYANCRAFT';
         Object.assign(title.style, {
             color: '#fff',
             font: 'bold 64px monospace',
@@ -35,7 +35,7 @@ export class MainMenu {
         this.overlay.appendChild(title);
         // Subtitle
         const sub = document.createElement('div');
-        sub.textContent = 'A Minecraft-inspired voxel game';
+        sub.textContent = 'A Minecraft-inspired RaayanCraft game';
         Object.assign(sub.style, {
             color: '#88aacc',
             font: '16px monospace',
