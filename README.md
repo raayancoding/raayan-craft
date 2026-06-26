@@ -1,16 +1,11 @@
-# Voxelcraft
+# Raayancraft
 
-A Minecraft-inspired voxel game built with vanilla JavaScript, HTML5 Canvas, and Three.js.
+A Minecraft-inspired Raayan game built with vanilla JavaScript, HTML5 Canvas, and Three.js.
 
 ## How to Run
 
-1. Start a local HTTP server (required for ES modules):
+## [Play Game](https://raayancoding.github.io/raayan-craft/)
 
-```
-python -m http.server 5173
-```
-
-2. Open **http://localhost:5173** in your browser.
 
 > Three.js is loaded from CDN via an import map. Internet connection required.
 

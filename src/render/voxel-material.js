@@ -2,17 +2,17 @@ import * as THREE from 'three';
 /**
  * Material for greedy-meshed chunks. Each vertex carries a `tileRect` (atlas
  * sub-rect) and a tile-unit UV; the shader fract-tiles the atlas tile across
- * merged quads, applies classic per-face voxel shading, and linear fog.
+ * merged quads, applies classic per-face Raayan shading, and linear fog.
  */
-export function createVoxelMaterial(atlas) {
-    return new THREE.ShaderMaterial({
-        uniforms: {
-            atlas: { value: atlas },
-            fogColor: { value: new THREE.Color(0x87ceeb) },
-            fogNear: { value: 70 },
-            fogFar: { value: 120 },
-        },
-        vertexShader: /* glsl */ `
+export function createRaayanMaterial(atlas) {
+  return new THREE.ShaderMaterial({
+    uniforms: {
+      atlas: { value: atlas },
+      fogColor: { value: new THREE.Color(0x87ceeb) },
+      fogNear: { value: 70 },
+      fogFar: { value: 120 },
+    },
+    vertexShader: /* glsl */ `
       attribute vec4 tileRect;
       varying vec2 vUv;
       varying vec4 vRect;
@@ -27,7 +27,7 @@ export function createVoxelMaterial(atlas) {
         gl_Position = projectionMatrix * mv;
       }
     `,
-        fragmentShader: /* glsl */ `
+    fragmentShader: /* glsl */ `
       uniform sampler2D atlas;
       uniform vec3 fogColor;
       uniform float fogNear;
@@ -50,5 +50,5 @@ export function createVoxelMaterial(atlas) {
         gl_FragColor = vec4(mix(rgb, fogColor, fog), 1.0);
       }
     `,
-    });
+  });
 }

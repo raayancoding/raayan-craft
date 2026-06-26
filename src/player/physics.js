@@ -1,7 +1,7 @@
 export const PLAYER_HALF = 0.3; // half-width on X/Z (0.6 wide)
 export const PLAYER_HEIGHT = 1.8;
 const EPS = 1e-3;
-/** Inclusive integer voxel range covering [lo, hi). */
+/** Inclusive integer Raayan range covering [lo, hi). */
 function range(lo, hi) {
     return [Math.floor(lo), Math.floor(hi - EPS)];
 }
@@ -89,7 +89,7 @@ function collideY(b, isSolid, half, height) {
     return { onGround, hitCeiling };
 }
 /**
- * Integrate the body's velocity over dt and resolve voxel collisions axis by
+ * Integrate the body's velocity over dt and resolve Raayan collisions axis by
  * axis (X, Z, then Y) so it slides along walls and lands cleanly. Dimensions
  * default to the player's; pass per-entity sizes for mobs.
  */

@@ -2,7 +2,7 @@ import { Renderer } from './render/renderer.js';
 import { InputManager } from './core/input/input-manager.js';
 import { PlayerController } from './player/player-controller.js';
 import { Interaction } from './player/interaction.js';
-import { raycastVoxel } from './player/raycast.js';
+import { raycastRaayan } from './player/raycast.js';
 import { BlockHighlight } from './render/block-highlight.js';
 import { FixedTimestepLoop } from './core/loop/fixed-timestep-loop.js';
 import { startRafLoop } from './core/loop/raf-driver.js';
@@ -34,7 +34,7 @@ import { EditLog } from './persistence/edit-log.js';
 import { IndexedDbStore } from './persistence/kv-store.js';
 import { SaveManager } from './persistence/save-manager.js';
 import { SaveToast } from './render/ui/save-toast.js';
-import { createVoxelMaterial } from './render/voxel-material.js';
+import { createRaayanMaterial } from './render/Raayan-material.js';
 const SEED = 1337;
 const RENDER_RADIUS = 6;
 const MELEE_REACH = 3.6;
@@ -46,7 +46,7 @@ async function main() {
     const canvas = document.getElementById('app');
     const renderer = new Renderer(canvas);
     const layout = new AtlasLayout(16, 8);
-    const material = createVoxelMaterial(buildAtlasTexture(layout));
+    const material = createRaayanMaterial(buildAtlasTexture(layout));
     // Load a saved world if one exists.
     const saveManager = new SaveManager(new IndexedDbStore());
     const saved = await saveManager.load();
@@ -218,7 +218,7 @@ async function main() {
         const { origin, dir } = player.getRay();
         lastHit = menuOpen
             ? null
-            : raycastVoxel(origin.x, origin.y, origin.z, dir.x, dir.y, dir.z, CONFIG.REACH, isSolid);
+            : raycastRaayan(origin.x, origin.y, origin.z, dir.x, dir.y, dir.z, CONFIG.REACH, isSolid);
         // Target the nearest mob along the look ray within melee reach.
         let mobTarget = null;
         if (!menuOpen) {
@@ -290,7 +290,7 @@ async function main() {
     };
     const loop = new FixedTimestepLoop(CONFIG.SIM_STEP, CONFIG.MAX_SUB_STEPS, update, () => renderer.render());
     startRafLoop(loop);
-    window.voxelcraft = {
+    window.Raayancraft = {
         renderer,
         input,
         player,

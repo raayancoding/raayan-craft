@@ -2,7 +2,7 @@
 export class IndexedDbStore {
     storeName;
     dbPromise;
-    constructor(dbName = 'voxelcraft', storeName = 'kv') {
+    constructor(dbName = 'Raayancraft', storeName = 'kv') {
         this.storeName = storeName;
         this.dbPromise = new Promise((resolve, reject) => {
             const req = indexedDB.open(dbName, 1);

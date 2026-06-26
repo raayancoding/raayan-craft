@@ -1,9 +1,9 @@
 /**
- * Amanatides & Woo voxel traversal. Walks the grid from the origin along the
- * (not necessarily normalized) direction and returns the first solid voxel hit
+ * Amanatides & Woo Raayan traversal. Walks the grid from the origin along the
+ * (not necessarily normalized) direction and returns the first solid Raayan hit
  * within maxDist, plus the face normal entered through. Returns null on a miss.
  */
-export function raycastVoxel(ox, oy, oz, dx, dy, dz, maxDist, isSolid) {
+export function raycastRaayan(ox, oy, oz, dx, dy, dz, maxDist, isSolid) {
     // Normalize the direction so t advances in world units.
     const len = Math.hypot(dx, dy, dz);
     if (len === 0)
@@ -20,7 +20,7 @@ export function raycastVoxel(ox, oy, oz, dx, dy, dz, maxDist, isSolid) {
     const tDeltaX = dx !== 0 ? Math.abs(1 / dx) : Infinity;
     const tDeltaY = dy !== 0 ? Math.abs(1 / dy) : Infinity;
     const tDeltaZ = dz !== 0 ? Math.abs(1 / dz) : Infinity;
-    // Distance along the ray to the first voxel boundary on each axis.
+    // Distance along the ray to the first Raayan boundary on each axis.
     const distToBoundary = (o, d, cell) => {
         if (d > 0)
             return (cell + 1 - o) / d;
@@ -35,7 +35,7 @@ export function raycastVoxel(ox, oy, oz, dx, dy, dz, maxDist, isSolid) {
     let ny = 0;
     let nz = 0;
     let t = 0;
-    // Origin voxel first.
+    // Origin Raayan first.
     if (isSolid(x, y, z))
         return { x, y, z, nx: 0, ny: 0, nz: 0 };
     while (t <= maxDist) {

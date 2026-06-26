@@ -7,10 +7,10 @@ function same(a, b) {
     return a !== null && b !== null && a.faceIndex === b.faceIndex && a.tile === b.tile && a.dir === b.dir;
 }
 /**
- * Greedy voxel mesher: merges coplanar same-tile faces into large quads,
+ * Greedy Raayan mesher: merges coplanar same-tile faces into large quads,
  * drastically cutting triangle count vs. per-face culling. Reads neighbors
  * through getBlock (local coords, may be -1/dim for cross-chunk culling).
- * Output feeds the atlas-tiling shader (see voxel-material.ts).
+ * Output feeds the atlas-tiling shader (see Raayan-material.ts).
  */
 export function greedyMeshChunk(getBlock, registry, layout, dims = FULL) {
     const positions = [];

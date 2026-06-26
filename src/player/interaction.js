@@ -4,7 +4,7 @@ import { PLAYER_HALF, PLAYER_HEIGHT } from './physics.js';
 export function placementCell(hit) {
     return { x: hit.x + hit.nx, y: hit.y + hit.ny, z: hit.z + hit.nz };
 }
-/** Does the player's AABB overlap the unit voxel at (cx,cy,cz)? */
+/** Does the player's AABB overlap the unit Raayan at (cx,cy,cz)? */
 export function aabbOverlapsCell(b, cx, cy, cz) {
     return (b.x - PLAYER_HALF < cx + 1 &&
         b.x + PLAYER_HALF > cx &&

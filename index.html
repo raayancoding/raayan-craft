@@ -1,34 +1,62 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Voxelcraft</title>
-    <style>
-      html, body { margin: 0; height: 100%; overflow: hidden; background: #87ceeb; }
-      #app { width: 100vw; height: 100vh; display: block; }
-      #crosshair {
-        position: fixed; top: 50%; left: 50%; width: 4px; height: 4px;
-        margin: -2px 0 0 -2px; background: #fff; border: 1px solid #000;
-        pointer-events: none; z-index: 10;
-      }
-      #hint {
-        position: fixed; bottom: 12px; left: 12px; color: #fff;
-        font: 13px monospace; text-shadow: 0 0 3px #000; z-index: 10;
-      }
-    </style>
-  </head>
-  <body>
-    <canvas id="app"></canvas>
-    <div id="crosshair"></div>
-    <div id="hint">Click to lock · WASD/Arrows move · Space jump · Shift sprint · L-click break · R-click place</div>
-    <script type="importmap">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raayan-craft</title>
+  <style>
+    html,
+    body {
+      margin: 0;
+      height: 100%;
+      overflow: hidden;
+      background: #87ceeb;
+    }
+
+    #app {
+      width: 100vw;
+      height: 100vh;
+      display: block;
+    }
+
+    #crosshair {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 4px;
+      height: 4px;
+      margin: -2px 0 0 -2px;
+      background: #fff;
+      border: 1px solid #000;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    #hint {
+      position: fixed;
+      bottom: 12px;
+      left: 12px;
+      color: #fff;
+      font: 13px monospace;
+      text-shadow: 0 0 3px #000;
+      z-index: 10;
+    }
+  </style>
+</head>
+
+<body>
+  <canvas id="app"></canvas>
+  <div id="crosshair"></div>
+  <div id="hint">Click to lock · WASD/Arrows move · Space jump · Shift sprint · L-click break · R-click place</div>
+  <script type="importmap">
     {
       "imports": {
         "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"
       }
     }
     </script>
-    <script type="module" src="./src/main.js"></script>
-  </body>
+  <script type="module" src="./src/main.js"></script>
+</body>
+
 </html>
