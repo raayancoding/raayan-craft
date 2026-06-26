@@ -123,6 +123,7 @@ export function createMob(type, x, y, z) {
         fleeTimer: 0,
         hurtFlash: 0,
         onGround: false,
+        burnTimer: 0,
     };
 }
 export function hurtMob(mob, amount) {

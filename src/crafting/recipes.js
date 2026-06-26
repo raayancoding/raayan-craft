@@ -39,10 +39,10 @@ export const RECIPES = [
     { kind: 'shaped', rows: [[_, _, _], [I, _, I], [_, I, _]], out: { item: ItemId.Bucket, count: 1 } },
     // Flint and Steel
     { kind: 'shaped', rows: [[_, I, _], [_, ItemId.Flint, _]], out: { item: ItemId.FlintSteel, count: 1 } },
-    // Enchanting Table
-    { kind: 'shaped', rows: [[_, D, _], [ItemId.Bookshelf, ItemId.NetherStar, ItemId.Bookshelf], [_, ItemId.Obsidian, _]], out: { item: ItemId.EnchantingTable, count: 1 } },
-    // Bookshelf
-    { kind: 'shaped', rows: [[P, P, P], [ItemId.Bookshelf, ItemId.Bookshelf, ItemId.Bookshelf], [P, P, P]], out: { item: ItemId.Bookshelf, count: 1 } },
+    // Enchanting Table (2 diamonds + 4 obsidian + 1 bookshelf)
+    { kind: 'shaped', rows: [[_, D, _], [ItemId.Obsidian, ItemId.Bookshelf, ItemId.Obsidian], [_, ItemId.Obsidian, _]], out: { item: ItemId.EnchantingTable, count: 1 } },
+    // Bookshelf (6 planks + 3 sticks)
+    { kind: 'shaped', rows: [[P, P, P], [S, S, S], [P, P, P]], out: { item: ItemId.Bookshelf, count: 1 } },
     // Shears
     { kind: 'shaped', rows: [[_, I], [I, _]], out: { item: ItemId.Shears, count: 1 } },
     // Block compression

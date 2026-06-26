@@ -15,8 +15,9 @@ export class TerrainGenerator {
         return Math.max(1, Math.min(CHUNK_Y - 12, h));
     }
     biomeAt(wx, wz, height) {
-        const temp = fbm2(wx * 0.004 + 1000, wz * 0.004, this.seed + 7, 3);
-        const moist = fbm2(wx * 0.004, wz * 0.004 + 1000, this.seed + 13, 3);
+        // Use very low frequency noise for large biomes (approx 800-1200 blocks across)
+        const temp = fbm2(wx * 0.001 + 1000, wz * 0.001, this.seed + 7, 4);
+        const moist = fbm2(wx * 0.001, wz * 0.001 + 1000, this.seed + 13, 4);
         return selectBiome(temp, moist, height, SEA_LEVEL);
     }
     generate(chunk) {

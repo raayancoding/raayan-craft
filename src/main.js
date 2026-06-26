@@ -34,7 +34,9 @@ import { EditLog } from './persistence/edit-log.js';
 import { IndexedDbStore } from './persistence/kv-store.js';
 import { SaveManager } from './persistence/save-manager.js';
 import { SaveToast } from './render/ui/save-toast.js';
-import { createRaayanMaterial } from './render/Raayan-material.js';
+import { createRaayanMaterial } from './render/voxel-material.js';
+import { MainMenu } from './render/ui/main-menu.js';
+import { TimeIndicator } from './render/ui/time-indicator.js';
 const SEED = 1337;
 const RENDER_RADIUS = 6;
 const MELEE_REACH = 3.6;
@@ -42,11 +44,18 @@ const EAT_TIME = 1.2;
 const AUTOSAVE_INTERVAL = 20;
 const DAY_LENGTH = 600; // 10 minutes per day
 const NIGHT_START = 0.75; // night starts at 75% of day cycle
+const NIGHT_END = 0.1; // night ends at 10% of day cycle
 async function main() {
     const canvas = document.getElementById('app');
     const renderer = new Renderer(canvas);
     const layout = new AtlasLayout(16, 8);
     const material = createRaayanMaterial(buildAtlasTexture(layout));
+    // Show main menu, start game on Play click.
+    const menu = new MainMenu(() => startGame());
+    async function startGame() {
+    // Hide hint text
+    const hint = document.getElementById('hint');
+    if (hint) hint.style.display = 'none';
     // Load a saved world if one exists.
     const saveManager = new SaveManager(new IndexedDbStore());
     const saved = await saveManager.load();
@@ -129,6 +138,7 @@ async function main() {
     let eatTimer = 0;
     // Persistence: snapshot + autosave + manual save (K) + save on unload.
     const saveToast = new SaveToast();
+    const timeIndicator = new TimeIndicator();
     const snapshot = () => ({
         seed,
         player: player.serialize(),
@@ -162,17 +172,63 @@ async function main() {
     const update = (dt) => {
         // Day/night cycle
         dayTime = (dayTime + dt / DAY_LENGTH) % 1;
-        const isNight = dayTime > NIGHT_START || dayTime < 0.1;
+        const isNight = dayTime > NIGHT_START || dayTime < NIGHT_END;
         if (isNight !== wasNight) {
             mobs.setNight(isNight);
             wasNight = isNight;
         }
-        // Sky color lerp
-        const nightBlend = isNight ? 0.8 : Math.max(0, (dayTime > 0.65 ? (dayTime - 0.65) / 0.1 : dayTime < 0.1 ? 1 - dayTime / 0.1 : 0));
-        const skyR = Math.floor(0x87 * (1 - nightBlend * 0.7));
-        const skyG = Math.floor(0xce * (1 - nightBlend * 0.7));
-        const skyB = Math.floor(0xeb * (1 - nightBlend * 0.5));
+        // Sky color transitions
+        let nightBlend = 0;
+        if (isNight) {
+            nightBlend = 0.85;
+        }
+        else if (dayTime > 0.65 && dayTime < NIGHT_START) {
+            // Sunset transition
+            nightBlend = (dayTime - 0.65) / (NIGHT_START - 0.65) * 0.8;
+        }
+        else if (dayTime >= NIGHT_END && dayTime < 0.2) {
+            // Sunrise transition
+            nightBlend = (0.2 - dayTime) / (0.2 - NIGHT_END) * 0.8;
+        }
+        // Sky color (day: light blue, sunset: orange, night: dark blue)
+        const dayR = 0x87, dayG = 0xce, dayB = 0xeb;
+        const sunsetR = 0xff, sunsetG = 0x88, sunsetB = 0x44;
+        const nightR = 0x0a, nightG = 0x0a, nightB = 0x2e;
+        let skyR, skyG, skyB;
+        if (nightBlend < 0.5) {
+            const t = nightBlend * 2;
+            skyR = dayR + (sunsetR - dayR) * t;
+            skyG = dayG + (sunsetG - dayG) * t;
+            skyB = dayB + (sunsetB - dayB) * t;
+        }
+        else {
+            const t = (nightBlend - 0.5) * 2;
+            skyR = sunsetR + (nightR - sunsetR) * t;
+            skyG = sunsetG + (nightG - sunsetG) * t;
+            skyB = sunsetB + (nightB - sunsetB) * t;
+        }
         renderer.scene.background.setRGB(skyR / 255, skyG / 255, skyB / 255);
+        renderer.scene.fog.color.setRGB(skyR / 255, skyG / 255, skyB / 255);
+        // Update shader fog color
+        if (material.uniforms) {
+            material.uniforms.fogColor.value.setRGB(skyR / 255, skyG / 255, skyB / 255);
+        }
+        // Update lighting for day/night
+        const sunLight = renderer.scene.children.find(c => c.isDirectionalLight);
+        const ambientLight = renderer.scene.children.find(c => c.isAmbientLight);
+        if (sunLight) {
+            sunLight.intensity = isNight ? 0.2 : (nightBlend > 0 ? 1.6 - nightBlend * 1.2 : 1.6);
+            sunLight.color.setRGB(
+                isNight ? 0.4 : 1,
+                isNight ? 0.4 : 0.95,
+                isNight ? 0.6 : 0.9
+            );
+        }
+        if (ambientLight) {
+            ambientLight.intensity = isNight ? 0.15 : (nightBlend > 0 ? 0.6 - nightBlend * 0.3 : 0.6);
+        }
+        // Update time indicator
+        timeIndicator.update(dayTime, isNight);
         autosaveTimer -= dt;
         if (autosaveTimer <= 0) {
             autosaveTimer = AUTOSAVE_INTERVAL;
@@ -313,5 +369,6 @@ async function main() {
         saveNow,
         currentHit: () => lastHit,
     };
-}
+    } // end startGame
+} // end main
 void main();

@@ -6,6 +6,7 @@ const SPAWN_MAX = 30;
 const DESPAWN_RADIUS = 44;
 const HOSTILE_TYPES = [MobType.Zombie, MobType.Skeleton, MobType.Creeper, MobType.Spider, MobType.Witch];
 const PASSIVE_TYPES = [MobType.Pig, MobType.Cow, MobType.Sheep, MobType.Chicken];
+const BURN_DAMAGE = 2; // damage per second from sunlight
 export class MobManager {
     cap;
     spawnInterval;
@@ -24,6 +25,18 @@ export class MobManager {
         let damage = 0;
         for (let i = this.mobs.length - 1; i >= 0; i--) {
             const m = this.mobs[i];
+            // Hostile mobs burn in daylight
+            if (!this.isNight && MOB_DATA[m.type].hostile) {
+                m.burnTimer = (m.burnTimer || 0) + dt;
+                if (m.burnTimer >= 0.5) {
+                    m.burnTimer = 0;
+                    m.health -= BURN_DAMAGE;
+                    m.hurtFlash = 0.15;
+                }
+            }
+            else {
+                m.burnTimer = 0;
+            }
             damage += updateMob(m, dt, player, isSolid, rng);
             if (m.health <= 0) {
                 const d = MOB_DATA[m.type];
@@ -53,10 +66,12 @@ export class MobManager {
         if (!surf)
             return;
         if (this.isNight) {
+            // Spawn hostile mobs at night
             const type = HOSTILE_TYPES[Math.floor(rng() * HOSTILE_TYPES.length)];
             this.mobs.push(createMob(type, x + 0.5, surf.y, z + 0.5));
         }
         else {
+            // Spawn passive mobs during the day on grass
             if (surf.block !== BlockId.Grass)
                 return;
             if (rng() < 0.6) {
