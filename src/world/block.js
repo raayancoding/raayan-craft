@@ -1,0 +1,284 @@
+/** Numeric block ids. Keep Air = 0 so a zeroed chunk is empty. */
+export var BlockId;
+(function (BlockId) {
+    BlockId[BlockId["Air"] = 0] = "Air";
+    BlockId[BlockId["Grass"] = 1] = "Grass";
+    BlockId[BlockId["Dirt"] = 2] = "Dirt";
+    BlockId[BlockId["Stone"] = 3] = "Stone";
+    BlockId[BlockId["Sand"] = 4] = "Sand";
+    BlockId[BlockId["Water"] = 5] = "Water";
+    BlockId[BlockId["Log"] = 6] = "Log";
+    BlockId[BlockId["Leaves"] = 7] = "Leaves";
+    BlockId[BlockId["Bedrock"] = 8] = "Bedrock";
+    BlockId[BlockId["CoalOre"] = 9] = "CoalOre";
+    BlockId[BlockId["IronOre"] = 10] = "IronOre";
+    BlockId[BlockId["Cobblestone"] = 11] = "Cobblestone";
+    BlockId[BlockId["Plank"] = 12] = "Plank";
+    BlockId[BlockId["CraftingTable"] = 13] = "CraftingTable";
+    // --- New blocks ---
+    BlockId[BlockId["Gravel"] = 14] = "Gravel";
+    BlockId[BlockId["Glass"] = 15] = "Glass";
+    BlockId[BlockId["DiamondOre"] = 16] = "DiamondOre";
+    BlockId[BlockId["GoldOre"] = 17] = "GoldOre";
+    BlockId[BlockId["GlowstoneBlock"] = 18] = "GlowstoneBlock";
+    BlockId[BlockId["Obsidian"] = 19] = "Obsidian";
+    BlockId[BlockId["Netherrack"] = 20] = "Netherrack";
+    BlockId[BlockId["SoulSand"] = 21] = "SoulSand";
+    BlockId[BlockId["Snow"] = 22] = "Snow";
+    BlockId[BlockId["Ice"] = 23] = "Ice";
+    BlockId[BlockId["Clay"] = 24] = "Clay";
+    BlockId[BlockId["Sandstone"] = 25] = "Sandstone";
+    BlockId[BlockId["StoneBrick"] = 26] = "StoneBrick";
+    BlockId[BlockId["Brick"] = 27] = "Brick";
+    BlockId[BlockId["Furnace"] = 28] = "Furnace";
+    BlockId[BlockId["DarkOakLog"] = 29] = "DarkOakLog";
+    BlockId[BlockId["DarkLeaves"] = 30] = "DarkLeaves";
+    BlockId[BlockId["Lava"] = 31] = "Lava";
+    BlockId[BlockId["TallGrass"] = 32] = "TallGrass";
+    BlockId[BlockId["DeadBush"] = 33] = "DeadBush";
+    BlockId[BlockId["LapisOre"] = 34] = "LapisOre";
+    BlockId[BlockId["RedstoneOre"] = 35] = "RedstoneOre";
+    BlockId[BlockId["Bookshelf"] = 36] = "Bookshelf";
+    BlockId[BlockId["GoldBlock"] = 37] = "GoldBlock";
+    BlockId[BlockId["DiamondBlock"] = 38] = "DiamondBlock";
+    BlockId[BlockId["IronBlock"] = 39] = "IronBlock";
+    BlockId[BlockId["Sponge"] = 40] = "Sponge";
+    BlockId[BlockId["Prismarine"] = 41] = "Prismarine";
+    BlockId[BlockId["Melon"] = 42] = "Melon";
+    BlockId[BlockId["Pumpkin"] = 43] = "Pumpkin";
+    BlockId[BlockId["Cactus"] = 44] = "Cactus";
+    BlockId[BlockId["CraftingBrewingStand"] = 45] = "CraftingBrewingStand";
+    BlockId[BlockId["EnchantingTable"] = 46] = "EnchantingTable";
+    BlockId[BlockId["EndStone"] = 47] = "EndStone";
+    BlockId[BlockId["EnderChest"] = 48] = "EnderChest";
+})(BlockId || (BlockId = {}));
+/** Atlas tile ids (index into the atlas grid). */
+export var Tile;
+(function (Tile) {
+    // 0-30: existing tiles
+    Tile[Tile["GrassTop"] = 0] = "GrassTop";
+    Tile[Tile["GrassSide"] = 1] = "GrassSide";
+    Tile[Tile["Dirt"] = 2] = "Dirt";
+    Tile[Tile["Stone"] = 3] = "Stone";
+    Tile[Tile["Sand"] = 4] = "Sand";
+    Tile[Tile["Water"] = 5] = "Water";
+    Tile[Tile["LogTop"] = 6] = "LogTop";
+    Tile[Tile["LogSide"] = 7] = "LogSide";
+    Tile[Tile["Leaves"] = 8] = "Leaves";
+    Tile[Tile["Bedrock"] = 9] = "Bedrock";
+    Tile[Tile["CoalOre"] = 10] = "CoalOre";
+    Tile[Tile["IronOre"] = 11] = "IronOre";
+    Tile[Tile["Cobblestone"] = 12] = "Cobblestone";
+    Tile[Tile["Plank"] = 13] = "Plank";
+    Tile[Tile["Coal"] = 14] = "Coal";
+    Tile[Tile["IronIngot"] = 15] = "IronIngot";
+    Tile[Tile["Stick"] = 16] = "Stick";
+    Tile[Tile["WoodPickaxe"] = 17] = "WoodPickaxe";
+    Tile[Tile["StonePickaxe"] = 18] = "StonePickaxe";
+    Tile[Tile["IronPickaxe"] = 19] = "IronPickaxe";
+    Tile[Tile["DiamondPickaxe"] = 20] = "DiamondPickaxe";
+    Tile[Tile["NetheritePickaxe"] = 21] = "NetheritePickaxe";
+    Tile[Tile["WoodAxe"] = 22] = "WoodAxe";
+    Tile[Tile["StoneAxe"] = 23] = "StoneAxe";
+    Tile[Tile["IronAxe"] = 24] = "IronAxe";
+    Tile[Tile["DiamondAxe"] = 25] = "DiamondAxe";
+    Tile[Tile["NetheriteAxe"] = 26] = "NetheriteAxe";
+    Tile[Tile["WoodShovel"] = 27] = "WoodShovel";
+    Tile[Tile["StoneShovel"] = 28] = "StoneShovel";
+    Tile[Tile["IronShovel"] = 29] = "IronShovel";
+    Tile[Tile["DiamondShovel"] = 30] = "DiamondShovel";
+    Tile[Tile["NetheriteShovel"] = 31] = "NetheriteShovel";
+    Tile[Tile["WoodSword"] = 32] = "WoodSword";
+    Tile[Tile["StoneSword"] = 33] = "StoneSword";
+    Tile[Tile["IronSword"] = 34] = "IronSword";
+    Tile[Tile["DiamondSword"] = 35] = "DiamondSword";
+    Tile[Tile["NetheriteSword"] = 36] = "NetheriteSword";
+    Tile[Tile["CraftingTable"] = 37] = "CraftingTable";
+    Tile[Tile["Porkchop"] = 38] = "Porkchop";
+    // 31+: new block tiles
+    Tile[Tile["Gravel"] = 39] = "Gravel";
+    Tile[Tile["Glass"] = 40] = "Glass";
+    Tile[Tile["DiamondOre"] = 41] = "DiamondOre";
+    Tile[Tile["GoldOre"] = 42] = "GoldOre";
+    Tile[Tile["GlowstoneBlock"] = 43] = "GlowstoneBlock";
+    Tile[Tile["Obsidian"] = 44] = "Obsidian";
+    Tile[Tile["Netherrack"] = 45] = "Netherrack";
+    Tile[Tile["SoulSand"] = 46] = "SoulSand";
+    Tile[Tile["Snow"] = 47] = "Snow";
+    Tile[Tile["Ice"] = 48] = "Ice";
+    Tile[Tile["Clay"] = 49] = "Clay";
+    Tile[Tile["SandstoneTop"] = 50] = "SandstoneTop";
+    Tile[Tile["SandstoneSide"] = 51] = "SandstoneSide";
+    Tile[Tile["StoneBrick"] = 52] = "StoneBrick";
+    Tile[Tile["Brick"] = 53] = "Brick";
+    Tile[Tile["FurnaceFront"] = 54] = "FurnaceFront";
+    Tile[Tile["FurnaceSide"] = 55] = "FurnaceSide";
+    Tile[Tile["FurnaceTop"] = 56] = "FurnaceTop";
+    Tile[Tile["DarkOakLogTop"] = 57] = "DarkOakLogTop";
+    Tile[Tile["DarkOakLogSide"] = 58] = "DarkOakLogSide";
+    Tile[Tile["DarkLeaves"] = 59] = "DarkLeaves";
+    Tile[Tile["Lava"] = 60] = "Lava";
+    Tile[Tile["TallGrass"] = 61] = "TallGrass";
+    Tile[Tile["DeadBush"] = 62] = "DeadBush";
+    Tile[Tile["LapisOre"] = 63] = "LapisOre";
+    Tile[Tile["RedstoneOre"] = 64] = "RedstoneOre";
+    Tile[Tile["BookshelfSide"] = 65] = "BookshelfSide";
+    Tile[Tile["BookshelfTop"] = 66] = "BookshelfTop";
+    Tile[Tile["GoldBlock"] = 67] = "GoldBlock";
+    Tile[Tile["DiamondBlock"] = 68] = "DiamondBlock";
+    Tile[Tile["IronBlock"] = 69] = "IronBlock";
+    Tile[Tile["Sponge"] = 70] = "Sponge";
+    Tile[Tile["Prismarine"] = 71] = "Prismarine";
+    Tile[Tile["MelonSide"] = 72] = "MelonSide";
+    Tile[Tile["MelonTop"] = 73] = "MelonTop";
+    Tile[Tile["PumpkinSide"] = 74] = "PumpkinSide";
+    Tile[Tile["PumpkinTop"] = 75] = "PumpkinTop";
+    Tile[Tile["CactusSide"] = 76] = "CactusSide";
+    Tile[Tile["CactusTop"] = 77] = "CactusTop";
+    Tile[Tile["EnchantingTable"] = 78] = "EnchantingTable";
+    Tile[Tile["EndStone"] = 79] = "EndStone";
+    Tile[Tile["EnderChestFront"] = 80] = "EnderChestFront";
+    Tile[Tile["EnderChestSide"] = 81] = "EnderChestSide";
+    // 82+: new item tiles
+    Tile[Tile["Diamond"] = 82] = "Diamond";
+    Tile[Tile["GoldIngot"] = 83] = "GoldIngot";
+    Tile[Tile["NetheriteIngot"] = 84] = "NetheriteIngot";
+    Tile[Tile["Bow"] = 85] = "Bow";
+    Tile[Tile["Arrow"] = 86] = "Arrow";
+    Tile[Tile["Flint"] = 87] = "Flint";
+    Tile[Tile["Leather"] = 88] = "Leather";
+    Tile[Tile["String"] = 89] = "String";
+    Tile[Tile["Bone"] = 90] = "Bone";
+    Tile[Tile["Gunpowder"] = 91] = "Gunpowder";
+    Tile[Tile["Bread"] = 92] = "Bread";
+    Tile[Tile["Steak"] = 93] = "Steak";
+    Tile[Tile["BeefRaw"] = 94] = "BeefRaw";
+    Tile[Tile["ChickenRaw"] = 95] = "ChickenRaw";
+    Tile[Tile["CookedChicken"] = 96] = "CookedChicken";
+    Tile[Tile["Shield"] = 97] = "Shield";
+    Tile[Tile["Bucket"] = 98] = "Bucket";
+    Tile[Tile["FlintSteel"] = 99] = "FlintSteel";
+    Tile[Tile["GoldenApple"] = 100] = "GoldenApple";
+    Tile[Tile["EnderPearl"] = 101] = "EnderPearl";
+    Tile[Tile["BlazeRod"] = 102] = "BlazeRod";
+    Tile[Tile["NetherStar"] = 103] = "NetherStar";
+    Tile[Tile["Compass"] = 104] = "Compass";
+    Tile[Tile["Wool"] = 105] = "Wool";
+    Tile[Tile["Feather"] = 106] = "Feather";
+    Tile[Tile["RawMutton"] = 107] = "RawMutton";
+    Tile[Tile["CookedMutton"] = 108] = "CookedMutton";
+    Tile[Tile["CookedPorkchop"] = 109] = "CookedPorkchop";
+    Tile[Tile["Cookie"] = 110] = "Cookie";
+    Tile[Tile["MelonSlice"] = 111] = "MelonSlice";
+    Tile[Tile["Carrot"] = 112] = "Carrot";
+    Tile[Tile["Potato"] = 113] = "Potato";
+    Tile[Tile["BakedPotato"] = 114] = "BakedPotato";
+    Tile[Tile["Beetroot"] = 115] = "Beetroot";
+    Tile[Tile["NetherWart"] = 116] = "NetherWart";
+    Tile[Tile["GhastTear"] = 117] = "GhastTear";
+    Tile[Tile["BlazePowder"] = 118] = "BlazePowder";
+    Tile[Tile["Shears"] = 119] = "Shears";
+})(Tile || (Tile = {}));
+function uniform(id, solid, opaque, tile) {
+    return { id, solid, opaque, tiles: [tile, tile, tile, tile, tile, tile] };
+}
+const DEFS = {
+    [BlockId.Air]: { id: BlockId.Air, solid: false, opaque: false, tiles: [0, 0, 0, 0, 0, 0] },
+    [BlockId.Grass]: {
+        id: BlockId.Grass, solid: true, opaque: true,
+        tiles: [Tile.GrassSide, Tile.GrassSide, Tile.Dirt, Tile.GrassTop, Tile.GrassSide, Tile.GrassSide],
+    },
+    [BlockId.Dirt]: uniform(BlockId.Dirt, true, true, Tile.Dirt),
+    [BlockId.Stone]: uniform(BlockId.Stone, true, true, Tile.Stone),
+    [BlockId.Sand]: uniform(BlockId.Sand, true, true, Tile.Sand),
+    [BlockId.Water]: uniform(BlockId.Water, false, false, Tile.Water),
+    [BlockId.Log]: {
+        id: BlockId.Log, solid: true, opaque: true,
+        tiles: [Tile.LogSide, Tile.LogSide, Tile.LogTop, Tile.LogTop, Tile.LogSide, Tile.LogSide],
+    },
+    [BlockId.Leaves]: uniform(BlockId.Leaves, true, false, Tile.Leaves),
+    [BlockId.Bedrock]: uniform(BlockId.Bedrock, true, true, Tile.Bedrock),
+    [BlockId.CoalOre]: uniform(BlockId.CoalOre, true, true, Tile.CoalOre),
+    [BlockId.IronOre]: uniform(BlockId.IronOre, true, true, Tile.IronOre),
+    [BlockId.Cobblestone]: uniform(BlockId.Cobblestone, true, true, Tile.Cobblestone),
+    [BlockId.Plank]: uniform(BlockId.Plank, true, true, Tile.Plank),
+    [BlockId.CraftingTable]: {
+        id: BlockId.CraftingTable, solid: true, opaque: true,
+        tiles: [Tile.CraftingTable, Tile.CraftingTable, Tile.Plank, Tile.CraftingTable, Tile.CraftingTable, Tile.CraftingTable],
+    },
+    // --- New blocks ---
+    [BlockId.Gravel]: uniform(BlockId.Gravel, true, true, Tile.Gravel),
+    [BlockId.Glass]: uniform(BlockId.Glass, true, false, Tile.Glass),
+    [BlockId.DiamondOre]: uniform(BlockId.DiamondOre, true, true, Tile.DiamondOre),
+    [BlockId.GoldOre]: uniform(BlockId.GoldOre, true, true, Tile.GoldOre),
+    [BlockId.GlowstoneBlock]: uniform(BlockId.GlowstoneBlock, true, false, Tile.GlowstoneBlock),
+    [BlockId.Obsidian]: uniform(BlockId.Obsidian, true, true, Tile.Obsidian),
+    [BlockId.Netherrack]: uniform(BlockId.Netherrack, true, true, Tile.Netherrack),
+    [BlockId.SoulSand]: uniform(BlockId.SoulSand, true, true, Tile.SoulSand),
+    [BlockId.Snow]: uniform(BlockId.Snow, true, true, Tile.Snow),
+    [BlockId.Ice]: uniform(BlockId.Ice, true, false, Tile.Ice),
+    [BlockId.Clay]: uniform(BlockId.Clay, true, true, Tile.Clay),
+    [BlockId.Sandstone]: {
+        id: BlockId.Sandstone, solid: true, opaque: true,
+        tiles: [Tile.SandstoneSide, Tile.SandstoneSide, Tile.SandstoneTop, Tile.SandstoneTop, Tile.SandstoneSide, Tile.SandstoneSide],
+    },
+    [BlockId.StoneBrick]: uniform(BlockId.StoneBrick, true, true, Tile.StoneBrick),
+    [BlockId.Brick]: uniform(BlockId.Brick, true, true, Tile.Brick),
+    [BlockId.Furnace]: {
+        id: BlockId.Furnace, solid: true, opaque: true,
+        tiles: [Tile.FurnaceSide, Tile.FurnaceSide, Tile.FurnaceTop, Tile.FurnaceTop, Tile.FurnaceFront, Tile.FurnaceSide],
+    },
+    [BlockId.DarkOakLog]: {
+        id: BlockId.DarkOakLog, solid: true, opaque: true,
+        tiles: [Tile.DarkOakLogSide, Tile.DarkOakLogSide, Tile.DarkOakLogTop, Tile.DarkOakLogTop, Tile.DarkOakLogSide, Tile.DarkOakLogSide],
+    },
+    [BlockId.DarkLeaves]: uniform(BlockId.DarkLeaves, true, false, Tile.DarkLeaves),
+    [BlockId.Lava]: uniform(BlockId.Lava, false, false, Tile.Lava),
+    [BlockId.TallGrass]: { id: BlockId.TallGrass, solid: false, opaque: false, tiles: [0, 0, 0, 0, 0, 0] },
+    [BlockId.DeadBush]: { id: BlockId.DeadBush, solid: false, opaque: false, tiles: [0, 0, 0, 0, 0, 0] },
+    [BlockId.LapisOre]: uniform(BlockId.LapisOre, true, true, Tile.LapisOre),
+    [BlockId.RedstoneOre]: uniform(BlockId.RedstoneOre, true, true, Tile.RedstoneOre),
+    [BlockId.Bookshelf]: {
+        id: BlockId.Bookshelf, solid: true, opaque: true,
+        tiles: [Tile.BookshelfSide, Tile.BookshelfSide, Tile.Plank, Tile.BookshelfTop, Tile.BookshelfSide, Tile.BookshelfSide],
+    },
+    [BlockId.GoldBlock]: uniform(BlockId.GoldBlock, true, true, Tile.GoldBlock),
+    [BlockId.DiamondBlock]: uniform(BlockId.DiamondBlock, true, true, Tile.DiamondBlock),
+    [BlockId.IronBlock]: uniform(BlockId.IronBlock, true, true, Tile.IronBlock),
+    [BlockId.Sponge]: uniform(BlockId.Sponge, true, true, Tile.Sponge),
+    [BlockId.Prismarine]: uniform(BlockId.Prismarine, true, true, Tile.Prismarine),
+    [BlockId.Melon]: {
+        id: BlockId.Melon, solid: true, opaque: true,
+        tiles: [Tile.MelonSide, Tile.MelonSide, Tile.MelonTop, Tile.MelonTop, Tile.MelonSide, Tile.MelonSide],
+    },
+    [BlockId.Pumpkin]: {
+        id: BlockId.Pumpkin, solid: true, opaque: true,
+        tiles: [Tile.PumpkinSide, Tile.PumpkinSide, Tile.PumpkinTop, Tile.PumpkinTop, Tile.PumpkinSide, Tile.PumpkinSide],
+    },
+    [BlockId.Cactus]: {
+        id: BlockId.Cactus, solid: true, opaque: true,
+        tiles: [Tile.CactusSide, Tile.CactusSide, Tile.CactusTop, Tile.CactusTop, Tile.CactusSide, Tile.CactusSide],
+    },
+    [BlockId.CraftingBrewingStand]: uniform(BlockId.CraftingBrewingStand, true, true, Tile.StoneBrick),
+    [BlockId.EnchantingTable]: uniform(BlockId.EnchantingTable, true, true, Tile.EnchantingTable),
+    [BlockId.EndStone]: uniform(BlockId.EndStone, true, true, Tile.EndStone),
+    [BlockId.EnderChest]: {
+        id: BlockId.EnderChest, solid: true, opaque: true,
+        tiles: [Tile.EnderChestSide, Tile.EnderChestSide, Tile.Obsidian, Tile.Obsidian, Tile.EnderChestFront, Tile.EnderChestSide],
+    },
+};
+export class BlockRegistry {
+    get(id) {
+        return DEFS[id];
+    }
+    isSolid(id) {
+        return DEFS[id].solid;
+    }
+    isOpaque(id) {
+        return DEFS[id].opaque;
+    }
+    faceTile(id, faceIndex) {
+        return DEFS[id].tiles[faceIndex];
+    }
+}
+export const registry = new BlockRegistry();
