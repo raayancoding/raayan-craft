@@ -17,6 +17,8 @@ export var MobType;
     MobType[MobType["Warden"] = 13] = "Warden";
     MobType[MobType["Slime"] = 14] = "Slime";
     MobType[MobType["Horse"] = 15] = "Horse";
+    MobType[MobType["Villager"] = 16] = "Villager";
+    MobType[MobType["IronGolem"] = 17] = "IronGolem";
 })(MobType || (MobType = {}));
 export var MobState;
 (function (MobState) {
@@ -105,6 +107,16 @@ export const MOB_DATA = {
         maxHealth: 15, speed: 5.0, half: 0.5, height: 1.6,
         hostile: false, drop: ItemId.Leather, dropCount: 2,
         detectRange: 0, attackRange: 0, attackDamage: 0,
+    },
+    [MobType.Villager]: {
+        maxHealth: 20, speed: 1.8, half: 0.3, height: 1.8,
+        hostile: false, drop: ItemId.GoldIngot, dropCount: [0, 1],
+        detectRange: 0, attackRange: 0, attackDamage: 0,
+    },
+    [MobType.IronGolem]: {
+        maxHealth: 100, speed: 2.8, half: 0.6, height: 2.5,
+        hostile: false, drop: ItemId.IronIngot, dropCount: [3, 5],
+        detectRange: 16, attackRange: 1.8, attackDamage: 15,
     },
 };
 let nextId = 1;

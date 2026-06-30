@@ -17,8 +17,19 @@ export function updateMob(mob, dt, player, isSolid, rng = Math.random) {
     // Enderman: hostile only when looked at (simplified: hostile when close)
     const isHostileNow = data.hostile ||
         (mob.type === MobType.Enderman && dist < 8);
+    // Villager: runs from any hostile mob within range
+    const isVillagerFleeing = mob.type === MobType.Villager && isHostileNow && dist < 10;
+    // Iron golem: attacks any hostile mob within 16 blocks
+    const isIronGolemAttacking = mob.type === MobType.IronGolem && isHostileNow && dist <= 16;
     // State selection
-    if (isHostileNow && dist <= data.detectRange) {
+    if (isIronGolemAttacking) {
+        mob.state = MobState.Chase;
+    }
+    else if (isVillagerFleeing) {
+        mob.state = MobState.Flee;
+        mob.fleeTimer = 4;
+    }
+    else if (isHostileNow && dist <= data.detectRange) {
         mob.state = MobState.Chase;
     }
     else if (!data.hostile && mob.fleeTimer > 0) {
@@ -41,8 +52,15 @@ export function updateMob(mob, dt, player, isSolid, rng = Math.random) {
     if (mob.state === MobState.Chase) {
         moveYaw = Math.atan2(dx, dz);
         speed = data.speed;
+        // Iron golem: heavy melee attack
+        if (mob.type === MobType.IronGolem) {
+            if (dist <= data.attackRange && mob.attackCooldown <= 0) {
+                damage = data.attackDamage;
+                mob.attackCooldown = 1.5;
+            }
+        }
         // Ranged attack (skeleton, witch, phantom, ghast)
-        if (mob.type === MobType.Skeleton || mob.type === MobType.Witch ||
+        else if (mob.type === MobType.Skeleton || mob.type === MobType.Witch ||
             mob.type === MobType.Ghast || mob.type === MobType.Phantom) {
             if (dist <= data.attackRange && dist > 2 && mob.attackCooldown <= 0) {
                 damage = data.attackDamage;

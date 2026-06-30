@@ -56,6 +56,22 @@ const MINING = {
     [BlockId.Air]: UNBREAKABLE,
     [BlockId.TallGrass]: { hardness: 0, tool: ToolType.None, dropTier: 0, drop: null },
     [BlockId.DeadBush]: { hardness: 0, tool: ToolType.None, dropTier: 0, drop: null },
+    [BlockId.Beacon]: { hardness: 3.0, tool: ToolType.Pickaxe, dropTier: 0, drop: ItemId.Beacon },
+    [BlockId.Lectern]: { hardness: 1.5, tool: ToolType.Axe, dropTier: 0, drop: ItemId.Lectern },
+    [BlockId.SmithingTable]: { hardness: 2.5, tool: ToolType.Axe, dropTier: 0, drop: ItemId.SmithingTable },
+    [BlockId.BrewingStand]: { hardness: 0.5, tool: ToolType.Pickaxe, dropTier: 0, drop: ItemId.BrewingStand },
+    [BlockId.Piston]: { hardness: 1.5, tool: ToolType.None, dropTier: 0, drop: ItemId.Piston },
+    [BlockId.StickyPiston]: { hardness: 1.5, tool: ToolType.None, dropTier: 0, drop: ItemId.StickyPiston },
+    [BlockId.Observer]: { hardness: 3.0, tool: ToolType.Pickaxe, dropTier: 0, drop: ItemId.Observer },
+    [BlockId.Dispenser]: { hardness: 3.5, tool: ToolType.Pickaxe, dropTier: 0, drop: ItemId.Dispenser },
+    [BlockId.Hopper]: { hardness: 3.0, tool: ToolType.Pickaxe, dropTier: 0, drop: ItemId.Hopper },
+    [BlockId.RedstoneLamp]: { hardness: 0.3, tool: ToolType.None, dropTier: 0, drop: ItemId.RedstoneLamp },
+    [BlockId.Anvil]: { hardness: 5.0, tool: ToolType.Pickaxe, dropTier: 0, drop: ItemId.Anvil },
+    [BlockId.Barrel]: { hardness: 2.5, tool: ToolType.Axe, dropTier: 0, drop: ItemId.Barrel },
+    [BlockId.Smoker]: { hardness: 3.5, tool: ToolType.Pickaxe, dropTier: 0, drop: ItemId.Smoker },
+    [BlockId.BlastFurnace]: { hardness: 3.5, tool: ToolType.Pickaxe, dropTier: 0, drop: ItemId.BlastFurnace },
+    [BlockId.Stonecutter]: { hardness: 3.5, tool: ToolType.Pickaxe, dropTier: 0, drop: ItemId.Stonecutter },
+    [BlockId.Campfire]: { hardness: 0.3, tool: ToolType.None, dropTier: 0, drop: ItemId.Campfire },
 };
 const DEFAULT = { hardness: 1, tool: ToolType.None, dropTier: 0, drop: null };
 const TIER_SPEED = [1, 2, 4, 6, 8, 10]; // hand, wood, stone, iron, diamond, netherite

@@ -51,6 +51,23 @@ export var BlockId;
     BlockId[BlockId["EnchantingTable"] = 46] = "EnchantingTable";
     BlockId[BlockId["EndStone"] = 47] = "EndStone";
     BlockId[BlockId["EnderChest"] = 48] = "EnderChest";
+    BlockId[BlockId["Beacon"] = 49] = "Beacon";
+    BlockId[BlockId["Lectern"] = 50] = "Lectern";
+    BlockId[BlockId["SmithingTable"] = 51] = "SmithingTable";
+    BlockId[BlockId["BrewingStand"] = 52] = "BrewingStand";
+    BlockId[BlockId["Piston"] = 53] = "Piston";
+    BlockId[BlockId["StickyPiston"] = 54] = "StickyPiston";
+    BlockId[BlockId["Observer"] = 55] = "Observer";
+    BlockId[BlockId["Dispenser"] = 56] = "Dispenser";
+    BlockId[BlockId["Hopper"] = 57] = "Hopper";
+    BlockId[BlockId["RedstoneLamp"] = 58] = "RedstoneLamp";
+    BlockId[BlockId["Anvil"] = 59] = "Anvil";
+    BlockId[BlockId["Barrel"] = 60] = "Barrel";
+    BlockId[BlockId["Smoker"] = 61] = "Smoker";
+    BlockId[BlockId["BlastFurnace"] = 62] = "BlastFurnace";
+    BlockId[BlockId["Stonecutter"] = 63] = "Stonecutter";
+    BlockId[BlockId["Campfire"] = 64] = "Campfire";
+    BlockId[BlockId["IronGolemBlock"] = 65] = "IronGolemBlock";
 })(BlockId || (BlockId = {}));
 /** Atlas tile ids (index into the atlas grid). */
 export var Tile;
@@ -178,6 +195,42 @@ export var Tile;
     Tile[Tile["GhastTear"] = 117] = "GhastTear";
     Tile[Tile["BlazePowder"] = 118] = "BlazePowder";
     Tile[Tile["Shears"] = 119] = "Shears";
+    Tile[Tile["Beacon"] = 120] = "Beacon";
+    Tile[Tile["Lectern"] = 121] = "Lectern";
+    Tile[Tile["SmithingTable"] = 122] = "SmithingTable";
+    Tile[Tile["BrewingStand"] = 123] = "BrewingStand";
+    Tile[Tile["PistonFace"] = 124] = "PistonFace";
+    Tile[Tile["PistonSide"] = 125] = "PistonSide";
+    Tile[Tile["ObserverFace"] = 126] = "ObserverFace";
+    Tile[Tile["DispenserFace"] = 127] = "DispenserFace";
+    Tile[Tile["Hopper"] = 128] = "Hopper";
+    Tile[Tile["RedstoneLampOff"] = 129] = "RedstoneLampOff";
+    Tile[Tile["RedstoneLampOn"] = 130] = "RedstoneLampOn";
+    Tile[Tile["Anvil"] = 131] = "Anvil";
+    Tile[Tile["BarrelSide"] = 132] = "BarrelSide";
+    Tile[Tile["BarrelTop"] = 133] = "BarrelTop";
+    Tile[Tile["SmokerSide"] = 134] = "SmokerSide";
+    Tile[Tile["BlastFurnaceSide"] = 135] = "BlastFurnaceSide";
+    Tile[Tile["StonecutterTop"] = 136] = "StonecutterTop";
+    Tile[Tile["Campfire"] = 137] = "Campfire";
+    Tile[Tile["RedstoneDust"] = 138] = "RedstoneDust";
+    Tile[Tile["RedstoneTorch"] = 139] = "RedstoneTorch";
+    Tile[Tile["TripwireHook"] = 140] = "TripwireHook";
+    Tile[Tile["Torch"] = 155] = "Torch";
+    Tile[Tile["Book"] = 141] = "Book";
+    Tile[Tile["Apple"] = 142] = "Apple";
+    Tile[Tile["Wheat"] = 143] = "Wheat";
+    Tile[Tile["Egg"] = 144] = "Egg";
+    Tile[Tile["Sugar"] = 145] = "Sugar";
+    Tile[Tile["Quartz"] = 146] = "Quartz";
+    Tile[Tile["EyeOfEnder"] = 147] = "EyeOfEnder";
+    Tile[Tile["NautilusShell"] = 148] = "NautilusShell";
+    Tile[Tile["HeartOfSea"] = 149] = "HeartOfSea";
+    Tile[Tile["EndCrystal"] = 150] = "EndCrystal";
+    Tile[Tile["Banner"] = 151] = "Banner";
+    Tile[Tile["Painting"] = 152] = "Painting";
+    Tile[Tile["ItemFrame"] = 153] = "ItemFrame";
+    Tile[Tile["Boat"] = 154] = "Boat";
 })(Tile || (Tile = {}));
 function uniform(id, solid, opaque, tile) {
     return { id, solid, opaque, tiles: [tile, tile, tile, tile, tile, tile] };
@@ -266,6 +319,47 @@ const DEFS = {
         id: BlockId.EnderChest, solid: true, opaque: true,
         tiles: [Tile.EnderChestSide, Tile.EnderChestSide, Tile.Obsidian, Tile.Obsidian, Tile.EnderChestFront, Tile.EnderChestSide],
     },
+    [BlockId.Beacon]: uniform(BlockId.Beacon, true, true, Tile.Beacon),
+    [BlockId.Lectern]: {
+        id: BlockId.Lectern, solid: true, opaque: true,
+        tiles: [Tile.Plank, Tile.Plank, Tile.Plank, Tile.Lectern, Tile.Plank, Tile.Plank],
+    },
+    [BlockId.SmithingTable]: {
+        id: BlockId.SmithingTable, solid: true, opaque: true,
+        tiles: [Tile.Plank, Tile.Plank, Tile.Plank, Tile.SmithingTable, Tile.Plank, Tile.Plank],
+    },
+    [BlockId.BrewingStand]: uniform(BlockId.BrewingStand, true, true, Tile.BrewingStand),
+    [BlockId.Piston]: {
+        id: BlockId.Piston, solid: true, opaque: true,
+        tiles: [Tile.PistonSide, Tile.PistonSide, Tile.PistonSide, Tile.PistonFace, Tile.PistonSide, Tile.PistonSide],
+    },
+    [BlockId.StickyPiston]: {
+        id: BlockId.StickyPiston, solid: true, opaque: true,
+        tiles: [Tile.PistonSide, Tile.PistonSide, Tile.PistonSide, Tile.PistonFace, Tile.PistonSide, Tile.PistonSide],
+    },
+    [BlockId.Observer]: {
+        id: BlockId.Observer, solid: true, opaque: true,
+        tiles: [Tile.Stone, Tile.Stone, Tile.Stone, Tile.Stone, Tile.ObserverFace, Tile.ObserverFace],
+    },
+    [BlockId.Dispenser]: {
+        id: BlockId.Dispenser, solid: true, opaque: true,
+        tiles: [Tile.Cobblestone, Tile.Cobblestone, Tile.Cobblestone, Tile.Cobblestone, Tile.DispenserFace, Tile.Cobblestone],
+    },
+    [BlockId.Hopper]: uniform(BlockId.Hopper, true, true, Tile.Hopper),
+    [BlockId.RedstoneLamp]: uniform(BlockId.RedstoneLamp, true, true, Tile.RedstoneLampOff),
+    [BlockId.Anvil]: uniform(BlockId.Anvil, true, true, Tile.Anvil),
+    [BlockId.Barrel]: {
+        id: BlockId.Barrel, solid: true, opaque: true,
+        tiles: [Tile.BarrelSide, Tile.BarrelSide, Tile.BarrelSide, Tile.BarrelTop, Tile.BarrelSide, Tile.BarrelSide],
+    },
+    [BlockId.Smoker]: uniform(BlockId.Smoker, true, true, Tile.SmokerSide),
+    [BlockId.BlastFurnace]: uniform(BlockId.BlastFurnace, true, true, Tile.BlastFurnaceSide),
+    [BlockId.Stonecutter]: {
+        id: BlockId.Stonecutter, solid: true, opaque: true,
+        tiles: [Tile.Stone, Tile.Stone, Tile.Stone, Tile.StonecutterTop, Tile.Stone, Tile.Stone],
+    },
+    [BlockId.Campfire]: uniform(BlockId.Campfire, true, true, Tile.Campfire),
+    [BlockId.IronGolemBlock]: uniform(BlockId.IronGolemBlock, true, true, Tile.IronBlock),
 };
 export class BlockRegistry {
     get(id) {

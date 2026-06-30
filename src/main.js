@@ -37,18 +37,21 @@ import { SaveToast } from './render/ui/save-toast.js';
 import { createRaayanMaterial } from './render/raayan-material.js';
 import { MainMenu } from './render/ui/main-menu.js';
 import { TimeIndicator } from './render/ui/time-indicator.js';
+import { CloudSystem } from './render/cloud-system.js';
+import { WaterSurface } from './render/water-surface.js';
+import { ToolAnimation } from './render/tool-animation.js';
 const SEED = 1337;
 const RENDER_RADIUS = 6;
 const MELEE_REACH = 3.6;
 const EAT_TIME = 1.2;
 const AUTOSAVE_INTERVAL = 20;
-const DAY_LENGTH = 600; // 10 minutes per day
-const NIGHT_START = 0.75; // night starts at 75% of day cycle
-const NIGHT_END = 0.1; // night ends at 10% of day cycle
+const DAY_LENGTH = 480; // 8 minutes per full cycle
+const NIGHT_START = 0.85; // night starts at 85% of day cycle (short night)
+const NIGHT_END = 0.95; // night ends at 95% (10% = ~48s of night)
 async function main() {
     const canvas = document.getElementById('app');
     const renderer = new Renderer(canvas);
-    const layout = new AtlasLayout(16, 8);
+    const layout = new AtlasLayout(16, 10);
     const material = createRaayanMaterial(buildAtlasTexture(layout));
     // Show main menu, start game on Play click.
     const menu = new MainMenu(() => startGame());
@@ -79,6 +82,11 @@ async function main() {
             player.restore(saved.player);
         chunks.generateInitial(player.body.x, player.body.z);
         const highlight = new BlockHighlight(renderer.scene);
+        // Clouds and water surface.
+        const clouds = new CloudSystem(renderer.scene, seed);
+        const waterSurface = new WaterSurface(renderer.scene);
+        // Tool animation (first-person swing).
+        const toolAnim = new ToolAnimation(renderer.camera);
         // Survival vitals + HUD + death/respawn.
         const survival = new SurvivalState();
         if (saved) {
@@ -180,52 +188,47 @@ async function main() {
             // Sky color transitions
             let nightBlend = 0;
             if (isNight) {
-                nightBlend = 0.85;
+                nightBlend = 1.0;
             }
-            else if (dayTime > 0.65 && dayTime < NIGHT_START) {
-                // Sunset transition
-                nightBlend = (dayTime - 0.65) / (NIGHT_START - 0.65) * 0.8;
+            else if (dayTime > 0.70 && dayTime < NIGHT_START) {
+                nightBlend = (dayTime - 0.70) / (NIGHT_START - 0.70);
             }
-            else if (dayTime >= NIGHT_END && dayTime < 0.2) {
-                // Sunrise transition
-                nightBlend = (0.2 - dayTime) / (0.2 - NIGHT_END) * 0.8;
+            else if (dayTime >= NIGHT_END && dayTime < 0.05) {
+                nightBlend = 1.0 - (dayTime - NIGHT_END) / (0.05 - NIGHT_END);
             }
-            // Sky color (day: light blue, sunset: orange, night: dark blue)
-            const dayR = 0x87, dayG = 0xce, dayB = 0xeb;
-            const sunsetR = 0xff, sunsetG = 0x88, sunsetB = 0x44;
-            const nightR = 0x0a, nightG = 0x0a, nightB = 0x2e;
-            let skyR, skyG, skyB;
-            if (nightBlend < 0.5) {
-                const t = nightBlend * 2;
-                skyR = dayR + (sunsetR - dayR) * t;
-                skyG = dayG + (sunsetG - dayG) * t;
-                skyB = dayB + (sunsetB - dayB) * t;
-            }
-            else {
-                const t = (nightBlend - 0.5) * 2;
-                skyR = sunsetR + (nightR - sunsetR) * t;
-                skyG = sunsetG + (nightG - sunsetG) * t;
-                skyB = sunsetB + (nightB - sunsetB) * t;
-            }
-            renderer.scene.background.setRGB(skyR / 255, skyG / 255, skyB / 255);
-            renderer.scene.fog.color.setRGB(skyR / 255, skyG / 255, skyB / 255);
-            // Update shader fog color
+            // Update renderer sky, sun, and lighting
+            renderer.updateSky(dayTime, isNight);
+            renderer.updateSun(dayTime);
+            // Update directional light
+            const sunAngle = (dayTime - 0.25) * Math.PI * 2;
+            const sunY = Math.sin(sunAngle);
+            renderer.dirLight.intensity = isNight ? 0.1 : Math.max(0.3, sunY * 2.5);
+            renderer.dirLight.color.setRGB(
+                isNight ? 0.15 : (sunY < 0.2 ? 1.0 : 0.95),
+                isNight ? 0.15 : (sunY < 0.2 ? 0.7 : 0.9),
+                isNight ? 0.25 : (sunY < 0.2 ? 0.5 : 0.85)
+            );
+            // Hemisphere light
+            renderer.hemisphereLight.intensity = isNight ? 0.1 : 0.6;
+            // Ambient
+            renderer.ambientLight.intensity = isNight ? 0.08 : 0.3;
+            // Update shader uniforms
             if (material.uniforms) {
-                material.uniforms.fogColor.value.setRGB(skyR / 255, skyG / 255, skyB / 255);
-            }
-            // Update lighting for day/night
-            const sunLight = renderer.scene.children.find(c => c.isDirectionalLight);
-            const ambientLight = renderer.scene.children.find(c => c.isAmbientLight);
-            if (sunLight) {
-                sunLight.intensity = isNight ? 0.2 : (nightBlend > 0 ? 1.6 - nightBlend * 1.2 : 1.6);
-                sunLight.color.setRGB(
-                    isNight ? 0.4 : 1,
-                    isNight ? 0.4 : 0.95,
-                    isNight ? 0.6 : 0.9
+                const skyR = renderer.scene.background.r;
+                const skyG = renderer.scene.background.g;
+                const skyB = renderer.scene.background.b;
+                material.uniforms.fogColor.value.setRGB(skyR, skyG, skyB);
+                material.uniforms.sunDir.value.set(
+                    Math.cos(sunAngle) * 0.5,
+                    Math.max(0.1, sunY),
+                    0.3
+                ).normalize();
+                material.uniforms.sunColor.value.setRGB(
+                    isNight ? 0.1 : (sunY < 0.2 ? 1.0 : 0.9),
+                    isNight ? 0.1 : (sunY < 0.2 ? 0.7 : 0.85),
+                    isNight ? 0.15 : (sunY < 0.2 ? 0.4 : 0.7)
                 );
-            }
-            if (ambientLight) {
-                ambientLight.intensity = isNight ? 0.15 : (nightBlend > 0 ? 0.6 - nightBlend * 0.3 : 0.6);
+                material.uniforms.dayFactor.value = isNight ? 0.05 : Math.max(0.1, sunY * 1.5);
             }
             // Update time indicator
             timeIndicator.update(dayTime, isNight);
@@ -321,6 +324,7 @@ async function main() {
                     if (click === 'left') {
                         if (mobTarget) {
                             hurtMob(mobTarget, attackDamage(currentTool()));
+                            toolAnim.startSwing();
                             const kx = mobTarget.x - player.body.x;
                             const kz = mobTarget.z - player.body.z;
                             const kl = Math.hypot(kx, kz) || 1;
@@ -341,6 +345,12 @@ async function main() {
             }
             itemEntities.update(dt, isSolid, player.body, inventory);
             droppedRenderer.sync(itemEntities.items);
+            // Update clouds and water surface.
+            clouds.update(dt);
+            waterSurface.update(dt, player.body.x, player.body.z);
+            // Tool animation.
+            toolAnim.update(dt);
+            if (mining.fraction > 0) toolAnim.startSwing();
             hotbar.update();
             survivalHud.update(survival);
         };

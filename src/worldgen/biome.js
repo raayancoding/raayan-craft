@@ -32,17 +32,27 @@ export function selectBiome(temp, moist, height, seaLevel) {
         return Biome.Ocean;
     if (height > seaLevel + 28)
         return Biome.Mountains;
-    if (temp < 0.25)
+    // Tundra: cold regions
+    if (temp < 0.30)
         return Biome.Tundra;
-    if (temp > 0.62 && moist < 0.4)
+    // Desert: hot and dry
+    if (temp > 0.55 && moist < 0.40)
         return Biome.Desert;
-    if (temp > 0.5 && moist > 0.65)
+    // Jungle: hot and very wet
+    if (temp > 0.50 && moist > 0.70)
         return Biome.Jungle;
-    if (moist > 0.75)
+    // Swamp: very wet
+    if (moist > 0.80)
         return Biome.Swamp;
-    if (moist > 0.6)
-        return Biome.Forest;
-    if (temp > 0.5 && moist < 0.35)
+    // Dark Forest: wet and warm
+    if (moist > 0.60 && temp > 0.45)
+        return Biome.DarkForest;
+    // Savanna: warm and dry-ish
+    if (temp > 0.50 && moist < 0.45)
         return Biome.Savanna;
+    // Forest: moderately wet (narrow band)
+    if (moist > 0.55 && moist <= 0.60)
+        return Biome.Forest;
+    // Plains: everything else (small patches)
     return Biome.Plains;
 }

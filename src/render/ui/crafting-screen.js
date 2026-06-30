@@ -93,11 +93,14 @@ export class CraftingScreen {
                     e.preventDefault();
                     this.toggle();
                 }
-                else if (e.code === 'Escape' && this.open) {
-                    this.close();
-                }
             });
         }
+        // Escape always closes any open crafting screen
+        document.addEventListener('keydown', (e) => {
+            if (e.code === 'Escape' && this.open) {
+                this.close();
+            }
+        });
         document.addEventListener('mousemove', this.onMove);
     }
     isOpen() {

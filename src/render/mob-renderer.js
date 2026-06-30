@@ -144,6 +144,36 @@ function buildModel(type) {
                 g.add(box(0.15, 0.55, 0.15, 0x6a4a2a, lx, 0.3, lz));
             break;
         }
+        case MobType.Villager: {
+            // Brown robe body
+            g.add(box(0.5, 0.7, 0.3, 0x6a4a2a, 0, 1.1, 0));
+            // Round head
+            g.add(box(0.5, 0.5, 0.5, 0xc8a882, 0, 1.7, 0));
+            // Nose
+            g.add(box(0.12, 0.15, 0.15, 0xb09070, 0, 1.65, 0.32));
+            // Eyes
+            g.add(box(0.1, 0.06, 0.04, 0x222222, -0.12, 1.78, 0.26));
+            g.add(box(0.1, 0.06, 0.04, 0x222222, 0.12, 1.78, 0.26));
+            // Folded arms (crossed in front)
+            g.add(box(0.35, 0.15, 0.3, 0x6a4a2a, 0, 0.85, 0.15));
+            break;
+        }
+        case MobType.IronGolem: {
+            // Large iron body
+            g.add(box(0.7, 1.0, 0.5, 0xa8a8a8, 0, 1.5, 0));
+            // Head
+            g.add(box(0.5, 0.5, 0.5, 0xb0b0b0, 0, 2.3, 0));
+            // White eyes
+            g.add(box(0.12, 0.08, 0.04, 0xffffff, -0.13, 2.4, 0.26));
+            g.add(box(0.12, 0.08, 0.04, 0xffffff, 0.13, 2.4, 0.26));
+            // Long arms
+            g.add(box(0.2, 0.8, 0.2, 0x989898, -0.55, 1.2, 0));
+            g.add(box(0.2, 0.8, 0.2, 0x989898, 0.55, 1.2, 0));
+            // Legs
+            g.add(box(0.25, 0.6, 0.25, 0x8a8a8a, -0.2, 0.3, 0));
+            g.add(box(0.25, 0.6, 0.25, 0x8a8a8a, 0.2, 0.3, 0));
+            break;
+        }
     }
     return g;
 }

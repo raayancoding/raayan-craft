@@ -15,10 +15,16 @@ export class TerrainGenerator {
         return Math.max(1, Math.min(CHUNK_Y - 12, h));
     }
     biomeAt(wx, wz, height) {
-        // Use very low frequency noise for large biomes (approx 800-1200 blocks across)
-        const temp = fbm2(wx * 0.001 + 1000, wz * 0.001, this.seed + 7, 4);
-        const moist = fbm2(wx * 0.001, wz * 0.001 + 1000, this.seed + 13, 4);
-        return selectBiome(temp, moist, height, SEA_LEVEL);
+        // Large-scale biome regions
+        const temp = fbm2(wx * 0.0004 + 1000, wz * 0.0004, this.seed + 7, 4);
+        const moist = fbm2(wx * 0.0004, wz * 0.0004 + 1000, this.seed + 13, 4);
+        // Small-scale variation (adds biome patches)
+        const detail = fbm2(wx * 0.008 + 500, wz * 0.008, this.seed + 19, 3);
+        const variation = fbm2(wx * 0.006, wz * 0.006 + 500, this.seed + 23, 3);
+        // Blend: large scale dominates, small scale adds patches
+        const finalTemp = temp * 0.7 + detail * 0.3;
+        const finalMoist = moist * 0.7 + variation * 0.3;
+        return selectBiome(finalTemp, finalMoist, height, SEA_LEVEL);
     }
     generate(chunk) {
         const baseX = chunk.cx * CHUNK_X;
@@ -49,6 +55,7 @@ export class TerrainGenerator {
                 this.maybeTree(chunk, lx, lz, wx, wz, h, data, biome);
             }
         }
+        this.generateStructures(chunk);
         chunk.dirty = true;
     }
     oreAt(wx, y, wz) {
@@ -103,5 +110,161 @@ export class TerrainGenerator {
         }
         for (let y = h + 1; y <= topY; y++)
             chunk.set(lx, y, lz, logBlock);
+    }
+    generateStructures(chunk) {
+        const cx = chunk.cx;
+        const cz = chunk.cz;
+        const h = hashFloat(hash2(cx, cz, this.seed ^ 0x9a1));
+        if (h >= 1 / 64)
+            return;
+        // Skip if a nearby chunk already has a village (prevent overlap)
+        for (let dx = -3; dx <= 3; dx++) {
+            for (let dz = -3; dz <= 3; dz++) {
+                if (dx === 0 && dz === 0)
+                    continue;
+                if (hashFloat(hash2(cx + dx, cz + dz, this.seed ^ 0x9a1)) < 1 / 64)
+                    return;
+            }
+        }
+        const baseX = cx * CHUNK_X;
+        const baseZ = cz * CHUNK_Z;
+        const centerWX = baseX + 8;
+        const centerWZ = baseZ + 8;
+        const centerH = this.heightAt(centerWX, centerWZ);
+        if (centerH <= SEA_LEVEL)
+            return;
+        // Place well at center
+        this.placeWell(chunk, 8, centerH, 8);
+        const numBuildings = 3 + Math.floor(hashFloat(hash2(cx, cz, this.seed ^ 0x9b2)) * 3);
+        const buildings = [];
+        for (let i = 0; i < numBuildings; i++) {
+            const angle = hashFloat(hash2(cx, cz, this.seed + i * 31)) * Math.PI * 2;
+            const dist = 5 + hashFloat(hash2(cx, cz, this.seed + i * 37)) * 4;
+            const bw = 6 + Math.floor(hashFloat(hash2(cx, cz, this.seed + i * 41)) * 3);
+            const bd = 6 + Math.floor(hashFloat(hash2(cx, cz, this.seed + i * 43)) * 3);
+            const bh = 5;
+            const bx = Math.round(8 + Math.cos(angle) * dist);
+            const bz = Math.round(8 + Math.sin(angle) * dist);
+            // Skip if out of chunk or overlaps center well
+            if (bx - 1 < 0 || bx + bw + 1 > CHUNK_X || bz - 1 < 0 || bz + bd + 1 > CHUNK_Z)
+                continue;
+            if (Math.abs(bx + bw / 2 - 8) < 3 && Math.abs(bz + bd / 2 - 8) < 3)
+                continue;
+            // Skip if overlaps another building
+            let overlap = false;
+            for (const b of buildings) {
+                if (bx < b.x + b.w + 1 && bx + bw + 1 > b.x && bz < b.z + b.d + 1 && bz + bd + 1 > b.z) {
+                    overlap = true;
+                    break;
+                }
+            }
+            if (overlap)
+                continue;
+            const surfaceH = this.heightAt(baseX + bx, baseZ + bz);
+            if (surfaceH <= SEA_LEVEL)
+                continue;
+            buildings.push({ x: bx, z: bz, w: bw, d: bd, h: bh, surfaceH });
+        }
+        for (const b of buildings) {
+            this.placeBuilding(chunk, b.x, b.z, b.w, b.d, b.h, b.surfaceH, centerWX, centerWZ);
+        }
+        for (const b of buildings) {
+            this.placePath(chunk, Math.floor(b.x + b.w / 2), Math.floor(b.z + b.d / 2), 8, 8);
+        }
+    }
+    placeBuilding(chunk, lx, lz, w, d, h, surfaceH, centerWX, centerWZ) {
+        const baseX = chunk.cx * CHUNK_X;
+        const baseZ = chunk.cz * CHUNK_Z;
+        // Floor
+        for (let x = lx; x < lx + w; x++) {
+            for (let z = lz; z < lz + d; z++) {
+                chunk.set(x, surfaceH, z, BlockId.Plank);
+            }
+        }
+        // Walls (4 sides, skipping interior)
+        for (let y = surfaceH + 1; y < surfaceH + h; y++) {
+            for (let x = lx; x < lx + w; x++) {
+                for (let z = lz; z < lz + d; z++) {
+                    const isEdge = x === lx || x === lx + w - 1 || z === lz || z === lz + d - 1;
+                    if (!isEdge)
+                        continue;
+                    const wallBlock = ((x + z + y) % 2 === 0) ? BlockId.Plank : BlockId.Cobblestone;
+                    chunk.set(x, y, z, wallBlock);
+                }
+            }
+        }
+        // Flat roof
+        for (let x = lx; x < lx + w; x++) {
+            for (let z = lz; z < lz + d; z++) {
+                chunk.set(x, surfaceH + h, z, BlockId.Plank);
+            }
+        }
+        // Job block inside (pick one per building)
+        const jobBlocks = [
+            BlockId.Lectern, BlockId.SmithingTable, BlockId.BrewingStand,
+            BlockId.Barrel, BlockId.Smoker, BlockId.BlastFurnace, BlockId.CraftingTable,
+        ];
+        const jobIdx = Math.floor(hashFloat(hash2(lx * 31 + lz * 37, surfaceH, this.seed ^ 0x42)) * jobBlocks.length);
+        const ix = lx + Math.floor(w / 2);
+        const iz = lz + Math.floor(d / 2);
+        chunk.set(ix, surfaceH + 1, iz, jobBlocks[jobIdx]);
+        // Doorway (1-wide, 2-tall opening facing center)
+        const bCX = lx + w / 2;
+        const bCZ = lz + d / 2;
+        const dx = centerWX - (baseX + bCX);
+        const dz = centerWZ - (baseZ + bCZ);
+        let doorX, doorZ;
+        if (Math.abs(dx) > Math.abs(dz)) {
+            // Door on east or west wall
+            doorZ = lz + Math.floor(d / 2);
+            if (dx > 0) {
+                doorX = lx + w - 1;
+            } else {
+                doorX = lx;
+            }
+        } else {
+            // Door on north or south wall
+            doorX = lx + Math.floor(w / 2);
+            if (dz > 0) {
+                doorZ = lz + d - 1;
+            } else {
+                doorZ = lz;
+            }
+        }
+        chunk.set(doorX, surfaceH + 1, doorZ, BlockId.Air);
+        chunk.set(doorX, surfaceH + 2, doorZ, BlockId.Air);
+    }
+    placeWell(chunk, lx, h, lz) {
+        for (let x = lx - 1; x <= lx + 1; x++) {
+            for (let z = lz - 1; z <= lz + 1; z++) {
+                chunk.set(x, h, z, BlockId.Cobblestone);
+                chunk.set(x, h + 1, z, BlockId.Cobblestone);
+                chunk.set(x, h + 2, z, BlockId.Cobblestone);
+            }
+        }
+        // Water in the center
+        chunk.set(lx, h + 1, lz, BlockId.Water);
+        // Clear interior so you can see the water
+        chunk.set(lx, h + 2, lz, BlockId.Air);
+    }
+    placePath(chunk, x1, z1, x2, z2) {
+        let x = x1;
+        let z = z1;
+        while (x !== x2) {
+            if (x >= 0 && x < CHUNK_X && z >= 0 && z < CHUNK_Z) {
+                const h = this.heightAt(chunk.cx * CHUNK_X + x, chunk.cz * CHUNK_Z + z);
+                if (h > SEA_LEVEL)
+                    chunk.set(x, h, z, BlockId.Cobblestone);
+            }
+            x += x < x2 ? 1 : -1;
+        }
+        while (z !== z2) {
+            if (x >= 0 && x < CHUNK_X && z >= 0 && z < CHUNK_Z) {
+                const h = this.heightAt(chunk.cx * CHUNK_X + x, chunk.cz * CHUNK_Z + z);
+                if (h > SEA_LEVEL)
+                    chunk.set(x, h, z, BlockId.Cobblestone);
+            }
+            z += z < z2 ? 1 : -1;
+        }
     }
 }

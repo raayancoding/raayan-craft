@@ -99,6 +99,35 @@ export var ItemId;
     ItemId[ItemId["Bucket"] = 253] = "Bucket";
     ItemId[ItemId["FlintSteel"] = 254] = "FlintSteel";
     ItemId[ItemId["Shears"] = 255] = "Shears";
+    // New block-items.
+    ItemId[ItemId["Beacon"] = 120] = "Beacon";
+    ItemId[ItemId["Lectern"] = 121] = "Lectern";
+    ItemId[ItemId["SmithingTable"] = 122] = "SmithingTable";
+    ItemId[ItemId["BrewingStand"] = 123] = "BrewingStand";
+    ItemId[ItemId["Piston"] = 124] = "Piston";
+    ItemId[ItemId["StickyPiston"] = 125] = "StickyPiston";
+    ItemId[ItemId["Observer"] = 126] = "Observer";
+    ItemId[ItemId["Dispenser"] = 127] = "Dispenser";
+    ItemId[ItemId["Hopper"] = 128] = "Hopper";
+    ItemId[ItemId["RedstoneLamp"] = 129] = "RedstoneLamp";
+    ItemId[ItemId["Anvil"] = 130] = "Anvil";
+    ItemId[ItemId["Barrel"] = 131] = "Barrel";
+    ItemId[ItemId["Smoker"] = 132] = "Smoker";
+    ItemId[ItemId["BlastFurnace"] = 133] = "BlastFurnace";
+    ItemId[ItemId["Stonecutter"] = 134] = "Stonecutter";
+    ItemId[ItemId["Campfire"] = 135] = "Campfire";
+    // New materials.
+    ItemId[ItemId["Redstone"] = 136] = "Redstone";
+    ItemId[ItemId["RedstoneTorch"] = 137] = "RedstoneTorch";
+    ItemId[ItemId["TripwireHook"] = 138] = "TripwireHook";
+    ItemId[ItemId["Book"] = 139] = "Book";
+    ItemId[ItemId["Wheat"] = 140] = "Wheat";
+    ItemId[ItemId["Egg"] = 141] = "Egg";
+    ItemId[ItemId["Sugar"] = 142] = "Sugar";
+    ItemId[ItemId["Quartz"] = 143] = "Quartz";
+    ItemId[ItemId["EyeOfEnder"] = 144] = "EyeOfEnder";
+    ItemId[ItemId["NautilusShell"] = 145] = "NautilusShell";
+    ItemId[ItemId["HeartOfSea"] = 146] = "HeartOfSea";
     // Food.
     ItemId[ItemId["Porkchop"] = 300] = "Porkchop";
     ItemId[ItemId["CookedPorkchop"] = 301] = "CookedPorkchop";
@@ -116,10 +145,17 @@ export var ItemId;
     ItemId[ItemId["BakedPotato"] = 313] = "BakedPotato";
     ItemId[ItemId["Beetroot"] = 314] = "Beetroot";
     ItemId[ItemId["GoldenApple"] = 315] = "GoldenApple";
+    ItemId[ItemId["Apple"] = 316] = "Apple";
     // Spawn eggs & special.
     ItemId[ItemId["TotemOfUndying"] = 400] = "TotemOfUndying";
     ItemId[ItemId["Elytra"] = 401] = "Elytra";
     ItemId[ItemId["Compass"] = 402] = "Compass";
+    ItemId[ItemId["EndCrystal"] = 403] = "EndCrystal";
+    ItemId[ItemId["Banner"] = 404] = "Banner";
+    ItemId[ItemId["Painting"] = 405] = "Painting";
+    ItemId[ItemId["ItemFrame"] = 406] = "ItemFrame";
+    ItemId[ItemId["Boat"] = 407] = "Boat";
+    ItemId[ItemId["Torch"] = 408] = "Torch";
 })(ItemId || (ItemId = {}));
 function blockItem(id, name, tile, blockId) {
     return { id, name, maxStack: 64, tile, blockId };
@@ -178,6 +214,23 @@ const DEFS = {
     [ItemId.EnchantingTable]: blockItem(ItemId.EnchantingTable, 'Enchanting Table', Tile.EnchantingTable, BlockId.EnchantingTable),
     [ItemId.EndStone]: blockItem(ItemId.EndStone, 'End Stone', Tile.EndStone, BlockId.EndStone),
     [ItemId.EnderChest]: blockItem(ItemId.EnderChest, 'Ender Chest', Tile.EnderChestFront, BlockId.EnderChest),
+    // New block-items
+    [ItemId.Beacon]: blockItem(ItemId.Beacon, 'Beacon', Tile.Beacon, BlockId.Beacon),
+    [ItemId.Lectern]: blockItem(ItemId.Lectern, 'Lectern', Tile.Lectern, BlockId.Lectern),
+    [ItemId.SmithingTable]: blockItem(ItemId.SmithingTable, 'Smithing Table', Tile.SmithingTable, BlockId.SmithingTable),
+    [ItemId.BrewingStand]: blockItem(ItemId.BrewingStand, 'Brewing Stand', Tile.BrewingStand, BlockId.BrewingStand),
+    [ItemId.Piston]: blockItem(ItemId.Piston, 'Piston', Tile.PistonFace, BlockId.Piston),
+    [ItemId.StickyPiston]: blockItem(ItemId.StickyPiston, 'Sticky Piston', Tile.PistonFace, BlockId.StickyPiston),
+    [ItemId.Observer]: blockItem(ItemId.Observer, 'Observer', Tile.ObserverFace, BlockId.Observer),
+    [ItemId.Dispenser]: blockItem(ItemId.Dispenser, 'Dispenser', Tile.DispenserFace, BlockId.Dispenser),
+    [ItemId.Hopper]: blockItem(ItemId.Hopper, 'Hopper', Tile.Hopper, BlockId.Hopper),
+    [ItemId.RedstoneLamp]: blockItem(ItemId.RedstoneLamp, 'Redstone Lamp', Tile.RedstoneLampOff, BlockId.RedstoneLamp),
+    [ItemId.Anvil]: blockItem(ItemId.Anvil, 'Anvil', Tile.Anvil, BlockId.Anvil),
+    [ItemId.Barrel]: blockItem(ItemId.Barrel, 'Barrel', Tile.BarrelSide, BlockId.Barrel),
+    [ItemId.Smoker]: blockItem(ItemId.Smoker, 'Smoker', Tile.SmokerSide, BlockId.Smoker),
+    [ItemId.BlastFurnace]: blockItem(ItemId.BlastFurnace, 'Blast Furnace', Tile.BlastFurnaceSide, BlockId.BlastFurnace),
+    [ItemId.Stonecutter]: blockItem(ItemId.Stonecutter, 'Stonecutter', Tile.StonecutterTop, BlockId.Stonecutter),
+    [ItemId.Campfire]: blockItem(ItemId.Campfire, 'Campfire', Tile.Campfire, BlockId.Campfire),
     // Materials
     [ItemId.Coal]: material(ItemId.Coal, 'Coal', Tile.Coal),
     [ItemId.IronIngot]: material(ItemId.IronIngot, 'Iron Ingot', Tile.IronIngot),
@@ -199,6 +252,17 @@ const DEFS = {
     [ItemId.Feather]: material(ItemId.Feather, 'Feather', Tile.Feather),
     [ItemId.Wool]: material(ItemId.Wool, 'Wool', Tile.Wool),
     [ItemId.SlimeBall]: material(ItemId.SlimeBall, 'Slimeball', Tile.Glass),
+    [ItemId.Redstone]: material(ItemId.Redstone, 'Redstone Dust', Tile.RedstoneDust),
+    [ItemId.RedstoneTorch]: material(ItemId.RedstoneTorch, 'Redstone Torch', Tile.RedstoneTorch),
+    [ItemId.TripwireHook]: material(ItemId.TripwireHook, 'Tripwire Hook', Tile.TripwireHook),
+    [ItemId.Book]: material(ItemId.Book, 'Book', Tile.Book),
+    [ItemId.Wheat]: material(ItemId.Wheat, 'Wheat', Tile.Wheat),
+    [ItemId.Egg]: material(ItemId.Egg, 'Egg', Tile.Egg),
+    [ItemId.Sugar]: material(ItemId.Sugar, 'Sugar', Tile.Sugar),
+    [ItemId.Quartz]: material(ItemId.Quartz, 'Quartz', Tile.Quartz),
+    [ItemId.EyeOfEnder]: material(ItemId.EyeOfEnder, 'Eye of Ender', Tile.EyeOfEnder),
+    [ItemId.NautilusShell]: material(ItemId.NautilusShell, 'Nautilus Shell', Tile.NautilusShell),
+    [ItemId.HeartOfSea]: material(ItemId.HeartOfSea, 'Heart of the Sea', Tile.HeartOfSea),
     // Wood tools
     [ItemId.WoodPickaxe]: tool(ItemId.WoodPickaxe, 'Wooden Pickaxe', Tile.WoodPickaxe, ToolType.Pickaxe, 1),
     [ItemId.StonePickaxe]: tool(ItemId.StonePickaxe, 'Stone Pickaxe', Tile.StonePickaxe, ToolType.Pickaxe, 2),
@@ -244,10 +308,17 @@ const DEFS = {
     [ItemId.BakedPotato]: food(ItemId.BakedPotato, 'Baked Potato', Tile.BakedPotato, 5, 7.2),
     [ItemId.Beetroot]: food(ItemId.Beetroot, 'Beetroot', Tile.Beetroot, 1, 1.2),
     [ItemId.GoldenApple]: food(ItemId.GoldenApple, 'Golden Apple', Tile.GoldenApple, 4, 9.6),
+    [ItemId.Apple]: food(ItemId.Apple, 'Apple', Tile.Apple, 4, 2.4),
     // Special
     [ItemId.TotemOfUndying]: { id: ItemId.TotemOfUndying, name: 'Totem of Undying', maxStack: 1, tile: Tile.GoldIngot },
     [ItemId.Elytra]: { id: ItemId.Elytra, name: 'Elytra', maxStack: 1, tile: Tile.Leather },
     [ItemId.Compass]: { id: ItemId.Compass, name: 'Compass', maxStack: 1, tile: Tile.Compass },
+    [ItemId.EndCrystal]: { id: ItemId.EndCrystal, name: 'End Crystal', maxStack: 64, tile: Tile.EndCrystal },
+    [ItemId.Banner]: { id: ItemId.Banner, name: 'Banner', maxStack: 64, tile: Tile.Banner },
+    [ItemId.Painting]: { id: ItemId.Painting, name: 'Painting', maxStack: 64, tile: Tile.Painting },
+    [ItemId.ItemFrame]: { id: ItemId.ItemFrame, name: 'Item Frame', maxStack: 64, tile: Tile.ItemFrame },
+    [ItemId.Boat]: { id: ItemId.Boat, name: 'Boat', maxStack: 1, tile: Tile.Boat },
+    [ItemId.Torch]: material(ItemId.Torch, 'Torch', Tile.Torch),
 };
 const BLOCK_TO_ITEM = {
     [BlockId.Grass]: ItemId.Grass,
@@ -290,6 +361,22 @@ const BLOCK_TO_ITEM = {
     [BlockId.EnchantingTable]: ItemId.EnchantingTable,
     [BlockId.EndStone]: ItemId.EndStone,
     [BlockId.EnderChest]: ItemId.EnderChest,
+    [BlockId.Beacon]: ItemId.Beacon,
+    [BlockId.Lectern]: ItemId.Lectern,
+    [BlockId.SmithingTable]: ItemId.SmithingTable,
+    [BlockId.BrewingStand]: ItemId.BrewingStand,
+    [BlockId.Piston]: ItemId.Piston,
+    [BlockId.StickyPiston]: ItemId.StickyPiston,
+    [BlockId.Observer]: ItemId.Observer,
+    [BlockId.Dispenser]: ItemId.Dispenser,
+    [BlockId.Hopper]: ItemId.Hopper,
+    [BlockId.RedstoneLamp]: ItemId.RedstoneLamp,
+    [BlockId.Anvil]: ItemId.Anvil,
+    [BlockId.Barrel]: ItemId.Barrel,
+    [BlockId.Smoker]: ItemId.Smoker,
+    [BlockId.BlastFurnace]: ItemId.BlastFurnace,
+    [BlockId.Stonecutter]: ItemId.Stonecutter,
+    [BlockId.Campfire]: ItemId.Campfire,
 };
 export class ItemRegistry {
     def(id) {

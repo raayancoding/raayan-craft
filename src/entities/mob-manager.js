@@ -6,6 +6,8 @@ const SPAWN_MAX = 30;
 const DESPAWN_RADIUS = 44;
 const HOSTILE_TYPES = [MobType.Zombie, MobType.Skeleton, MobType.Creeper, MobType.Spider, MobType.Witch];
 const PASSIVE_TYPES = [MobType.Pig, MobType.Cow, MobType.Sheep, MobType.Chicken];
+const VILLAGER_TYPES = [MobType.Villager];
+const IRON_GOLEM_TYPES = [MobType.IronGolem];
 const BURN_DAMAGE = 2; // damage per second from sunlight
 export class MobManager {
     cap;
@@ -40,8 +42,12 @@ export class MobManager {
             damage += updateMob(m, dt, player, isSolid, rng);
             if (m.health <= 0) {
                 const d = MOB_DATA[m.type];
-                if (d.drop !== null)
-                    drop(d.drop, d.dropCount, m.x, m.y + 0.3, m.z);
+                if (d.drop !== null) {
+                    const count = Array.isArray(d.dropCount)
+                        ? Math.floor(rng() * (d.dropCount[1] - d.dropCount[0] + 1)) + d.dropCount[0]
+                        : d.dropCount;
+                    if (count > 0) drop(d.drop, count, m.x, m.y + 0.3, m.z);
+                }
                 this.mobs.splice(i, 1);
                 continue;
             }
@@ -76,6 +82,16 @@ export class MobManager {
                 return;
             if (rng() < 0.6) {
                 const type = PASSIVE_TYPES[Math.floor(rng() * PASSIVE_TYPES.length)];
+                this.mobs.push(createMob(type, x + 0.5, surf.y, z + 0.5));
+            }
+            else if (rng() < 0.15) {
+                // Villagers spawn near structures (always on grass during day)
+                const type = VILLAGER_TYPES[Math.floor(rng() * VILLAGER_TYPES.length)];
+                this.mobs.push(createMob(type, x + 0.5, surf.y, z + 0.5));
+            }
+            else if (rng() < 0.05) {
+                // Iron golems are rare spawns on grass during day
+                const type = IRON_GOLEM_TYPES[Math.floor(rng() * IRON_GOLEM_TYPES.length)];
                 this.mobs.push(createMob(type, x + 0.5, surf.y, z + 0.5));
             }
         }
