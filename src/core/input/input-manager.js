@@ -95,7 +95,8 @@ export class InputManager {
             this.reset();
     };
     onMouseMove = (e) => {
-        if (!this.locked)
+        // Accept mouse movement even without pointer lock (for mobile touch look)
+        if (!this.locked && !this._mobileOverride)
             return;
         this.mouseDx += e.movementX;
         this.mouseDy += e.movementY;

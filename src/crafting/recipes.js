@@ -21,6 +21,13 @@ export const RECIPES = [
     // === BASICS ===
     { kind: 'shapeless', items: [ItemId.Log], out: { item: ItemId.Plank, count: 4 } },
     { kind: 'shapeless', items: [ItemId.DarkOakLog], out: { item: ItemId.Plank, count: 4 } },
+    { kind: 'shapeless', items: [ItemId.CherryLog], out: { item: ItemId.Plank, count: 4 } },
+    { kind: 'shapeless', items: [ItemId.MangroveLog], out: { item: ItemId.Plank, count: 4 } },
+    { kind: 'shapeless', items: [ItemId.AcaciaLog], out: { item: ItemId.Plank, count: 4 } },
+    { kind: 'shapeless', items: [ItemId.SpruceLog], out: { item: ItemId.Plank, count: 4 } },
+    { kind: 'shapeless', items: [ItemId.BirchLog], out: { item: ItemId.Plank, count: 4 } },
+    { kind: 'shapeless', items: [ItemId.WarpedStem], out: { item: ItemId.Plank, count: 4 } },
+    { kind: 'shapeless', items: [ItemId.CrimsonStem], out: { item: ItemId.Plank, count: 4 } },
     { kind: 'shaped', rows: [[P], [P]], out: { item: ItemId.Stick, count: 4 } },
     // Crafting Table
     { kind: 'shaped', rows: [[P, P], [P, P]], out: { item: ItemId.CraftingTable, count: 1 } },
@@ -40,6 +47,8 @@ export const RECIPES = [
     { kind: 'shaped', rows: [[_, I], [I, _]], out: { item: ItemId.Shears, count: 1 } },
 
     // === UTILITY BLOCKS ===
+    // Water Bucket (bucket + water)
+    { kind: 'shapeless', items: [ItemId.Bucket], out: { item: ItemId.WaterBucket, count: 1 } },
     // Furnace
     { kind: 'shaped', rows: [[C, C, C], [C, _, C], [C, C, C]], out: { item: ItemId.Furnace, count: 1 } },
     // Chest
@@ -115,6 +124,8 @@ export const RECIPES = [
     { kind: 'shaped', rows: [[ItemId.Glass, ItemId.Glass, ItemId.Glass], [ItemId.Glass, ItemId.EyeOfEnder, ItemId.Glass], [ItemId.Glass, ItemId.GhastTear, ItemId.Glass]], out: { item: ItemId.EndCrystal, count: 1 } },
 
     // === DECORATION ===
+    // Door
+    { kind: 'shaped', rows: [[P, P], [P, P], [P, P]], out: { item: ItemId.Door, count: 3 } },
     // Banner
     { kind: 'shaped', rows: [[W, W, W], [W, W, W], [_, S, _]], out: { item: ItemId.Banner, count: 1 } },
     // Painting

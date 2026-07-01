@@ -75,41 +75,117 @@ export class TerrainGenerator {
         return BlockId.Stone;
     }
     maybeTree(chunk, lx, lz, wx, wz, h, data, biome) {
-        if (data.treeChance <= 0 || h < SEA_LEVEL)
+        if (!data.treeType || data.treeChance <= 0 || h < SEA_LEVEL)
             return;
         if (lx < 2 || lx > CHUNK_X - 3 || lz < 2 || lz > CHUNK_Z - 3)
             return;
         if (hashFloat(hash2(wx, wz, this.seed ^ 0x7ee)) > data.treeChance)
             return;
+        const treeType = data.treeType;
         let trunk = 4 + Math.floor(hashFloat(hash2(wx, wz, this.seed ^ 0xaa)) * 3);
         let logBlock = BlockId.Log;
         let leafBlock = BlockId.Leaves;
-        if (biome === Biome.Tundra) {
-            trunk = 2;
-            leafBlock = BlockId.Leaves;
-        }
-        else if (biome === Biome.DarkForest) {
-            trunk = 5 + Math.floor(hashFloat(hash2(wx, wz, this.seed ^ 0xbb)) * 3);
-            logBlock = BlockId.DarkOakLog;
-            leafBlock = BlockId.DarkLeaves;
+        let leafRadius = 2;
+        let leafStartOffset = -1;
+        let leafEndOffset = 1;
+        switch (treeType) {
+            case 'oak':
+                break;
+            case 'birch':
+                logBlock = BlockId.BirchLog;
+                leafBlock = BlockId.BirchLeaves;
+                trunk = 5 + Math.floor(hashFloat(hash2(wx, wz, this.seed ^ 0xcc)) * 2);
+                break;
+            case 'spruce':
+                logBlock = BlockId.SpruceLog;
+                leafBlock = BlockId.SpruceLeaves;
+                trunk = 6 + Math.floor(hashFloat(hash2(wx, wz, this.seed ^ 0xdd)) * 3);
+                leafRadius = 1;
+                leafStartOffset = -2;
+                leafEndOffset = 0;
+                break;
+            case 'tallSpruce':
+                logBlock = BlockId.SpruceLog;
+                leafBlock = BlockId.SpruceLeaves;
+                trunk = 10 + Math.floor(hashFloat(hash2(wx, wz, this.seed ^ 0xee)) * 4);
+                leafRadius = 1;
+                leafStartOffset = -3;
+                leafEndOffset = 0;
+                break;
+            case 'darkOak':
+                logBlock = BlockId.DarkOakLog;
+                leafBlock = BlockId.DarkLeaves;
+                trunk = 5 + Math.floor(hashFloat(hash2(wx, wz, this.seed ^ 0xbb)) * 3);
+                leafRadius = 2;
+                break;
+            case 'cherry':
+                logBlock = BlockId.CherryLog;
+                leafBlock = BlockId.CherryLeaves;
+                trunk = 5 + Math.floor(hashFloat(hash2(wx, wz, this.seed ^ 0xff)) * 2);
+                leafRadius = 3;
+                leafStartOffset = -2;
+                leafEndOffset = 1;
+                break;
+            case 'acacia':
+                logBlock = BlockId.AcaciaLog;
+                leafBlock = BlockId.AcaciaLeaves;
+                trunk = 5 + Math.floor(hashFloat(hash2(wx, wz, this.seed ^ 0x11)) * 2);
+                leafRadius = 3;
+                leafStartOffset = 0;
+                leafEndOffset = 1;
+                break;
+            case 'jungle':
+                trunk = 6 + Math.floor(hashFloat(hash2(wx, wz, this.seed ^ 0x22)) * 3);
+                leafRadius = 2;
+                break;
+            case 'mangrove':
+                logBlock = BlockId.MangroveLog;
+                leafBlock = BlockId.MangroveLeaves;
+                trunk = 4 + Math.floor(hashFloat(hash2(wx, wz, this.seed ^ 0x33)) * 2);
+                leafRadius = 3;
+                break;
+            case 'bamboo':
+                logBlock = BlockId.BambooBlock;
+                leafBlock = null;
+                trunk = 8 + Math.floor(hashFloat(hash2(wx, wz, this.seed ^ 0x44)) * 5);
+                break;
         }
         const topY = h + trunk;
         if (topY + 2 >= CHUNK_Y)
             return;
-        for (let dy = -1; dy <= 1; dy++) {
-            const ly = topY - 1 + dy;
-            const rad = dy === 1 ? 1 : 2;
-            for (let dx = -rad; dx <= rad; dx++) {
-                for (let dz = -rad; dz <= rad; dz++) {
-                    if (Math.abs(dx) === rad && Math.abs(dz) === rad)
-                        continue;
-                    if (lx + dx >= 0 && lx + dx < CHUNK_X && lz + dz >= 0 && lz + dz < CHUNK_Z)
-                        chunk.set(lx + dx, ly, lz + dz, leafBlock);
+        if (leafBlock) {
+            for (let dy = leafStartOffset; dy <= leafEndOffset; dy++) {
+                const ly = topY - 1 + dy;
+                const rad = dy === leafEndOffset ? Math.max(1, leafRadius - 1) : leafRadius;
+                for (let dx = -rad; dx <= rad; dx++) {
+                    for (let dz = -rad; dz <= rad; dz++) {
+                        if (Math.abs(dx) === rad && Math.abs(dz) === rad)
+                            continue;
+                        if (lx + dx >= 0 && lx + dx < CHUNK_X && lz + dz >= 0 && lz + dz < CHUNK_Z)
+                            chunk.set(lx + dx, ly, lz + dz, leafBlock);
+                    }
                 }
             }
         }
         for (let y = h + 1; y <= topY; y++)
             chunk.set(lx, y, lz, logBlock);
+        if (treeType === 'mangrove') {
+            for (let dx = -2; dx <= 2; dx++) {
+                for (let dz = -2; dz <= 2; dz++) {
+                    if (dx === 0 && dz === 0)
+                        continue;
+                    if (Math.abs(dx) === 2 && Math.abs(dz) === 2)
+                        continue;
+                    if (lx + dx >= 0 && lx + dx < CHUNK_X && lz + dz >= 0 && lz + dz < CHUNK_Z) {
+                        const rootH = 1 + Math.floor(Math.abs(hashFloat(hash3(wx + dx, y, wz + dz, this.seed ^ 0x55))) * 2);
+                        for (let ry = 1; ry <= rootH; ry++) {
+                            if (h - ry >= 0)
+                                chunk.set(lx + dx, h - ry, lz + dz, BlockId.MangroveLog);
+                        }
+                    }
+                }
+            }
+        }
     }
     generateStructures(chunk) {
         const cx = chunk.cx;

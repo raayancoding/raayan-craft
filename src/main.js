@@ -37,6 +37,8 @@ import { SaveToast } from './render/ui/save-toast.js';
 import { createRaayanMaterial } from './render/raayan-material.js';
 import { MainMenu } from './render/ui/main-menu.js';
 import { TimeIndicator } from './render/ui/time-indicator.js';
+import { MobileControls } from './render/ui/mobile-controls.js';
+import { GamepadController } from './core/input/gamepad-controller.js';
 import { CloudSystem } from './render/cloud-system.js';
 import { WaterSurface } from './render/water-surface.js';
 import { ToolAnimation } from './render/tool-animation.js';
@@ -51,7 +53,7 @@ const NIGHT_END = 0.95; // night ends at 95% (10% = ~48s of night)
 async function main() {
     const canvas = document.getElementById('app');
     const renderer = new Renderer(canvas);
-    const layout = new AtlasLayout(16, 10);
+    const layout = new AtlasLayout(16, 14);
     const material = createRaayanMaterial(buildAtlasTexture(layout));
     // Show main menu, start game on Play click.
     const menu = new MainMenu(() => startGame());
@@ -75,6 +77,8 @@ async function main() {
         const menuIsOpen = () => playerCraft.isOpen() || tableCraft.isOpen();
         const input = new InputManager(canvas);
         input.attach();
+        const mobile = new MobileControls(input, canvas);
+        const gamepad = new GamepadController(input);
         const defaultSpawn = { x: 0.5, y: generator.heightAt(0, 0) + 3, z: 0.5 };
         const startPos = saved ? { x: saved.player.x, y: saved.player.y, z: saved.player.z } : defaultSpawn;
         const player = new PlayerController(renderer.camera, input, world, registry, startPos);
@@ -175,12 +179,16 @@ async function main() {
         });
         window.addEventListener('beforeunload', () => void saveNow(false));
         let lastHit = null;
-        let dayTime = 0; // 0..1 day cycle
+        let dayTime = 0.35; // start in mid-morning for bright spawn
         let wasNight = false;
         const update = (dt) => {
+            // Feed mobile touch input
+            mobile.update();
+            // Feed gamepad/controller input
+            gamepad.update(dt);
             // Day/night cycle
             dayTime = (dayTime + dt / DAY_LENGTH) % 1;
-            const isNight = dayTime > NIGHT_START || dayTime < NIGHT_END;
+            const isNight = dayTime >= NIGHT_START && dayTime < NIGHT_END;
             if (isNight !== wasNight) {
                 mobs.setNight(isNight);
                 wasNight = isNight;
@@ -193,8 +201,10 @@ async function main() {
             else if (dayTime > 0.70 && dayTime < NIGHT_START) {
                 nightBlend = (dayTime - 0.70) / (NIGHT_START - 0.70);
             }
-            else if (dayTime >= NIGHT_END && dayTime < 0.05) {
-                nightBlend = 1.0 - (dayTime - NIGHT_END) / (0.05 - NIGHT_END);
+            else if (dayTime >= NIGHT_END || dayTime < 0.05) {
+                nightBlend = dayTime >= NIGHT_END
+                    ? 1.0 - (dayTime - NIGHT_END) / (1.0 - NIGHT_END)
+                    : 1.0 - (dayTime + 1.0 - NIGHT_END) / (1.0 - NIGHT_END);
             }
             // Update renderer sky, sun, and lighting
             renderer.updateSky(dayTime, isNight);
@@ -202,16 +212,16 @@ async function main() {
             // Update directional light
             const sunAngle = (dayTime - 0.25) * Math.PI * 2;
             const sunY = Math.sin(sunAngle);
-            renderer.dirLight.intensity = isNight ? 0.1 : Math.max(0.3, sunY * 2.5);
+            renderer.dirLight.intensity = isNight ? 0.15 : Math.max(0.6, sunY * 2.5);
             renderer.dirLight.color.setRGB(
                 isNight ? 0.15 : (sunY < 0.2 ? 1.0 : 0.95),
                 isNight ? 0.15 : (sunY < 0.2 ? 0.7 : 0.9),
                 isNight ? 0.25 : (sunY < 0.2 ? 0.5 : 0.85)
             );
             // Hemisphere light
-            renderer.hemisphereLight.intensity = isNight ? 0.1 : 0.6;
+            renderer.hemisphereLight.intensity = isNight ? 0.15 : 0.8;
             // Ambient
-            renderer.ambientLight.intensity = isNight ? 0.08 : 0.3;
+            renderer.ambientLight.intensity = isNight ? 0.15 : 0.5;
             // Update shader uniforms
             if (material.uniforms) {
                 const skyR = renderer.scene.background.r;
@@ -228,7 +238,7 @@ async function main() {
                     isNight ? 0.1 : (sunY < 0.2 ? 0.7 : 0.85),
                     isNight ? 0.15 : (sunY < 0.2 ? 0.4 : 0.7)
                 );
-                material.uniforms.dayFactor.value = isNight ? 0.05 : Math.max(0.1, sunY * 1.5);
+                material.uniforms.dayFactor.value = isNight ? 0.15 : Math.max(0.5, sunY * 1.5);
             }
             // Update time indicator
             timeIndicator.update(dayTime, isNight);
@@ -336,6 +346,14 @@ async function main() {
                     else if (lastHit &&
                         world.getBlock(lastHit.x, lastHit.y, lastHit.z) === BlockId.CraftingTable) {
                         tableCraft.openScreen();
+                    }
+                    else if (lastHit && world.getBlock(lastHit.x, lastHit.y, lastHit.z) === BlockId.Door) {
+                        world.setBlock(lastHit.x, lastHit.y, lastHit.z, BlockId.DoorOpen);
+                        onEdit(lastHit.x, lastHit.y, lastHit.z);
+                    }
+                    else if (lastHit && world.getBlock(lastHit.x, lastHit.y, lastHit.z) === BlockId.DoorOpen) {
+                        world.setBlock(lastHit.x, lastHit.y, lastHit.z, BlockId.Door);
+                        onEdit(lastHit.x, lastHit.y, lastHit.z);
                     }
                     else {
                         placeClicks.push(click);

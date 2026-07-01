@@ -50,6 +50,39 @@ export var ItemId;
     ItemId[ItemId["EnchantingTable"] = 46] = "EnchantingTable";
     ItemId[ItemId["EndStone"] = 47] = "EndStone";
     ItemId[ItemId["EnderChest"] = 48] = "EnderChest";
+    // Biome expansion block-items.
+    ItemId[ItemId["CherryLog"] = 66] = "CherryLog";
+    ItemId[ItemId["CherryLeaves"] = 67] = "CherryLeaves";
+    ItemId[ItemId["MangroveLog"] = 68] = "MangroveLog";
+    ItemId[ItemId["MangroveLeaves"] = 69] = "MangroveLeaves";
+    ItemId[ItemId["AcaciaLog"] = 70] = "AcaciaLog";
+    ItemId[ItemId["AcaciaLeaves"] = 71] = "AcaciaLeaves";
+    ItemId[ItemId["SpruceLog"] = 72] = "SpruceLog";
+    ItemId[ItemId["SpruceLeaves"] = 73] = "SpruceLeaves";
+    ItemId[ItemId["BirchLog"] = 74] = "BirchLog";
+    ItemId[ItemId["BirchLeaves"] = 75] = "BirchLeaves";
+    ItemId[ItemId["BambooBlock"] = 76] = "BambooBlock";
+    ItemId[ItemId["CocoaBlock"] = 77] = "CocoaBlock";
+    ItemId[ItemId["LilyPad"] = 78] = "LilyPad";
+    ItemId[ItemId["Mycelium"] = 79] = "Mycelium";
+    ItemId[ItemId["Podzol"] = 80] = "Podzol";
+    ItemId[ItemId["RedSand"] = 81] = "RedSand";
+    ItemId[ItemId["Terracotta"] = 82] = "Terracotta";
+    ItemId[ItemId["Blackstone"] = 83] = "Blackstone";
+    ItemId[ItemId["Basalt"] = 84] = "Basalt";
+    ItemId[ItemId["WarpedStem"] = 85] = "WarpedStem";
+    ItemId[ItemId["CrimsonStem"] = 86] = "CrimsonStem";
+    ItemId[ItemId["ChorusPlant"] = 87] = "ChorusPlant";
+    ItemId[ItemId["PackedIce"] = 88] = "PackedIce";
+    ItemId[ItemId["BlueIce"] = 89] = "BlueIce";
+    ItemId[ItemId["Mud"] = 90] = "Mud";
+    ItemId[ItemId["Sculk"] = 91] = "Sculk";
+    ItemId[ItemId["MossBlock"] = 92] = "MossBlock";
+    ItemId[ItemId["DripstoneBlock"] = 93] = "DripstoneBlock";
+    ItemId[ItemId["AzaleaLeaves"] = 94] = "AzaleaLeaves";
+    ItemId[ItemId["FloweringAzaleaLeaves"] = 95] = "FloweringAzaleaLeaves";
+    ItemId[ItemId["Door"] = 96] = "Door";
+    ItemId[ItemId["DoorOpen"] = 97] = "DoorOpen";
     // Materials.
     ItemId[ItemId["Coal"] = 100] = "Coal";
     ItemId[ItemId["IronIngot"] = 101] = "IronIngot";
@@ -156,6 +189,7 @@ export var ItemId;
     ItemId[ItemId["ItemFrame"] = 406] = "ItemFrame";
     ItemId[ItemId["Boat"] = 407] = "Boat";
     ItemId[ItemId["Torch"] = 408] = "Torch";
+    ItemId[ItemId["WaterBucket"] = 409] = "WaterBucket";
 })(ItemId || (ItemId = {}));
 function blockItem(id, name, tile, blockId) {
     return { id, name, maxStack: 64, tile, blockId };
@@ -214,6 +248,40 @@ const DEFS = {
     [ItemId.EnchantingTable]: blockItem(ItemId.EnchantingTable, 'Enchanting Table', Tile.EnchantingTable, BlockId.EnchantingTable),
     [ItemId.EndStone]: blockItem(ItemId.EndStone, 'End Stone', Tile.EndStone, BlockId.EndStone),
     [ItemId.EnderChest]: blockItem(ItemId.EnderChest, 'Ender Chest', Tile.EnderChestFront, BlockId.EnderChest),
+    // Biome expansion block-items
+    [ItemId.CherryLog]: blockItem(ItemId.CherryLog, 'Cherry Log', Tile.CherryLogSide, BlockId.CherryLog),
+    [ItemId.CherryLeaves]: blockItem(ItemId.CherryLeaves, 'Cherry Leaves', Tile.CherryLeaves, BlockId.CherryLeaves),
+    [ItemId.MangroveLog]: blockItem(ItemId.MangroveLog, 'Mangrove Log', Tile.MangroveLogSide, BlockId.MangroveLog),
+    [ItemId.MangroveLeaves]: blockItem(ItemId.MangroveLeaves, 'Mangrove Leaves', Tile.MangroveLeaves, BlockId.MangroveLeaves),
+    [ItemId.AcaciaLog]: blockItem(ItemId.AcaciaLog, 'Acacia Log', Tile.AcaciaLogSide, BlockId.AcaciaLog),
+    [ItemId.AcaciaLeaves]: blockItem(ItemId.AcaciaLeaves, 'Acacia Leaves', Tile.AcaciaLeaves, BlockId.AcaciaLeaves),
+    [ItemId.SpruceLog]: blockItem(ItemId.SpruceLog, 'Spruce Log', Tile.SpruceLogSide, BlockId.SpruceLog),
+    [ItemId.SpruceLeaves]: blockItem(ItemId.SpruceLeaves, 'Spruce Leaves', Tile.SpruceLeaves, BlockId.SpruceLeaves),
+    [ItemId.BirchLog]: blockItem(ItemId.BirchLog, 'Birch Log', Tile.BirchLogSide, BlockId.BirchLog),
+    [ItemId.BirchLeaves]: blockItem(ItemId.BirchLeaves, 'Birch Leaves', Tile.BirchLeaves, BlockId.BirchLeaves),
+    [ItemId.BambooBlock]: blockItem(ItemId.BambooBlock, 'Bamboo Block', Tile.BambooBlockSide, BlockId.BambooBlock),
+    [ItemId.CocoaBlock]: blockItem(ItemId.CocoaBlock, 'Cocoa Block', Tile.CocoaBlock, BlockId.CocoaBlock),
+    [ItemId.LilyPad]: blockItem(ItemId.LilyPad, 'Lily Pad', Tile.LilyPad, BlockId.LilyPad),
+    [ItemId.Mycelium]: blockItem(ItemId.Mycelium, 'Mycelium', Tile.MyceliumTop, BlockId.Mycelium),
+    [ItemId.Podzol]: blockItem(ItemId.Podzol, 'Podzol', Tile.PodzolTop, BlockId.Podzol),
+    [ItemId.RedSand]: blockItem(ItemId.RedSand, 'Red Sand', Tile.RedSand, BlockId.RedSand),
+    [ItemId.Terracotta]: blockItem(ItemId.Terracotta, 'Terracotta', Tile.Terracotta, BlockId.Terracotta),
+    [ItemId.Blackstone]: blockItem(ItemId.Blackstone, 'Blackstone', Tile.Blackstone, BlockId.Blackstone),
+    [ItemId.Basalt]: blockItem(ItemId.Basalt, 'Basalt', Tile.Basalt, BlockId.Basalt),
+    [ItemId.WarpedStem]: blockItem(ItemId.WarpedStem, 'Warped Stem', Tile.WarpedStemSide, BlockId.WarpedStem),
+    [ItemId.CrimsonStem]: blockItem(ItemId.CrimsonStem, 'Crimson Stem', Tile.CrimsonStemSide, BlockId.CrimsonStem),
+    [ItemId.ChorusPlant]: blockItem(ItemId.ChorusPlant, 'Chorus Plant', Tile.ChorusPlant, BlockId.ChorusPlant),
+    [ItemId.PackedIce]: blockItem(ItemId.PackedIce, 'Packed Ice', Tile.PackedIce, BlockId.PackedIce),
+    [ItemId.BlueIce]: blockItem(ItemId.BlueIce, 'Blue Ice', Tile.BlueIce, BlockId.BlueIce),
+    [ItemId.Mud]: blockItem(ItemId.Mud, 'Mud', Tile.Mud, BlockId.Mud),
+    [ItemId.Sculk]: blockItem(ItemId.Sculk, 'Sculk', Tile.Sculk, BlockId.Sculk),
+    [ItemId.MossBlock]: blockItem(ItemId.MossBlock, 'Moss Block', Tile.MossBlock, BlockId.MossBlock),
+    [ItemId.DripstoneBlock]: blockItem(ItemId.DripstoneBlock, 'Dripstone Block', Tile.DripstoneBlock, BlockId.DripstoneBlock),
+    [ItemId.AzaleaLeaves]: blockItem(ItemId.AzaleaLeaves, 'Azalea Leaves', Tile.AzaleaLeaves, BlockId.AzaleaLeaves),
+    [ItemId.FloweringAzaleaLeaves]: blockItem(ItemId.FloweringAzaleaLeaves, 'Flowering Azalea Leaves', Tile.FloweringAzaleaLeaves, BlockId.FloweringAzaleaLeaves),
+    // Door
+    [ItemId.Door]: blockItem(ItemId.Door, 'Door', Tile.Door, BlockId.Door),
+    [ItemId.DoorOpen]: blockItem(ItemId.DoorOpen, 'Door', Tile.DoorOpen, BlockId.DoorOpen),
     // New block-items
     [ItemId.Beacon]: blockItem(ItemId.Beacon, 'Beacon', Tile.Beacon, BlockId.Beacon),
     [ItemId.Lectern]: blockItem(ItemId.Lectern, 'Lectern', Tile.Lectern, BlockId.Lectern),
@@ -319,6 +387,8 @@ const DEFS = {
     [ItemId.ItemFrame]: { id: ItemId.ItemFrame, name: 'Item Frame', maxStack: 64, tile: Tile.ItemFrame },
     [ItemId.Boat]: { id: ItemId.Boat, name: 'Boat', maxStack: 1, tile: Tile.Boat },
     [ItemId.Torch]: material(ItemId.Torch, 'Torch', Tile.Torch),
+    // Water Bucket
+    [ItemId.WaterBucket]: { id: ItemId.WaterBucket, name: 'Water Bucket', maxStack: 1, tile: Tile.WaterBucket },
 };
 const BLOCK_TO_ITEM = {
     [BlockId.Grass]: ItemId.Grass,
@@ -361,6 +431,38 @@ const BLOCK_TO_ITEM = {
     [BlockId.EnchantingTable]: ItemId.EnchantingTable,
     [BlockId.EndStone]: ItemId.EndStone,
     [BlockId.EnderChest]: ItemId.EnderChest,
+    [BlockId.CherryLog]: ItemId.CherryLog,
+    [BlockId.CherryLeaves]: ItemId.CherryLeaves,
+    [BlockId.MangroveLog]: ItemId.MangroveLog,
+    [BlockId.MangroveLeaves]: ItemId.MangroveLeaves,
+    [BlockId.AcaciaLog]: ItemId.AcaciaLog,
+    [BlockId.AcaciaLeaves]: ItemId.AcaciaLeaves,
+    [BlockId.SpruceLog]: ItemId.SpruceLog,
+    [BlockId.SpruceLeaves]: ItemId.SpruceLeaves,
+    [BlockId.BirchLog]: ItemId.BirchLog,
+    [BlockId.BirchLeaves]: ItemId.BirchLeaves,
+    [BlockId.BambooBlock]: ItemId.BambooBlock,
+    [BlockId.CocoaBlock]: ItemId.CocoaBlock,
+    [BlockId.LilyPad]: ItemId.LilyPad,
+    [BlockId.Mycelium]: ItemId.Mycelium,
+    [BlockId.Podzol]: ItemId.Podzol,
+    [BlockId.RedSand]: ItemId.RedSand,
+    [BlockId.Terracotta]: ItemId.Terracotta,
+    [BlockId.Blackstone]: ItemId.Blackstone,
+    [BlockId.Basalt]: ItemId.Basalt,
+    [BlockId.WarpedStem]: ItemId.WarpedStem,
+    [BlockId.CrimsonStem]: ItemId.CrimsonStem,
+    [BlockId.ChorusPlant]: ItemId.ChorusPlant,
+    [BlockId.PackedIce]: ItemId.PackedIce,
+    [BlockId.BlueIce]: ItemId.BlueIce,
+    [BlockId.Mud]: ItemId.Mud,
+    [BlockId.Sculk]: ItemId.Sculk,
+    [BlockId.MossBlock]: ItemId.MossBlock,
+    [BlockId.DripstoneBlock]: ItemId.DripstoneBlock,
+    [BlockId.AzaleaLeaves]: ItemId.AzaleaLeaves,
+    [BlockId.FloweringAzaleaLeaves]: ItemId.FloweringAzaleaLeaves,
+    [BlockId.Door]: ItemId.Door,
+    [BlockId.DoorOpen]: ItemId.Door,
     [BlockId.Beacon]: ItemId.Beacon,
     [BlockId.Lectern]: ItemId.Lectern,
     [BlockId.SmithingTable]: ItemId.SmithingTable,

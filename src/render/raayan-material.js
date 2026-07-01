@@ -12,7 +12,7 @@ export function createRaayanMaterial(atlas) {
       fogFar: { value: 160 },
       sunDir: { value: new THREE.Vector3(0.5, 0.8, 0.3).normalize() },
       sunColor: { value: new THREE.Color(0xffe4b5) },
-      ambientColor: { value: new THREE.Color(0x607090) },
+      ambientColor: { value: new THREE.Color(0x90a0b0) },
       dayFactor: { value: 1.0 },
     },
     vertexShader: /* glsl */ `
@@ -69,7 +69,7 @@ export function createRaayanMaterial(atlas) {
 
         // Combine lighting
         vec3 sunlight = sunColor * diffuse * dayFactor;
-        vec3 ambient = ambientColor * (0.4 + 0.6 * dayFactor);
+        vec3 ambient = ambientColor * (0.55 + 0.45 * dayFactor);
         vec3 light = sunlight + ambient;
 
         // Apply lighting to block color

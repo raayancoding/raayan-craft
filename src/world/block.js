@@ -68,6 +68,38 @@ export var BlockId;
     BlockId[BlockId["Stonecutter"] = 63] = "Stonecutter";
     BlockId[BlockId["Campfire"] = 64] = "Campfire";
     BlockId[BlockId["IronGolemBlock"] = 65] = "IronGolemBlock";
+    BlockId[BlockId["CherryLog"] = 66] = "CherryLog";
+    BlockId[BlockId["CherryLeaves"] = 67] = "CherryLeaves";
+    BlockId[BlockId["MangroveLog"] = 68] = "MangroveLog";
+    BlockId[BlockId["MangroveLeaves"] = 69] = "MangroveLeaves";
+    BlockId[BlockId["AcaciaLog"] = 70] = "AcaciaLog";
+    BlockId[BlockId["AcaciaLeaves"] = 71] = "AcaciaLeaves";
+    BlockId[BlockId["SpruceLog"] = 72] = "SpruceLog";
+    BlockId[BlockId["SpruceLeaves"] = 73] = "SpruceLeaves";
+    BlockId[BlockId["BirchLog"] = 74] = "BirchLog";
+    BlockId[BlockId["BirchLeaves"] = 75] = "BirchLeaves";
+    BlockId[BlockId["BambooBlock"] = 76] = "BambooBlock";
+    BlockId[BlockId["CocoaBlock"] = 77] = "CocoaBlock";
+    BlockId[BlockId["LilyPad"] = 78] = "LilyPad";
+    BlockId[BlockId["Mycelium"] = 79] = "Mycelium";
+    BlockId[BlockId["Podzol"] = 80] = "Podzol";
+    BlockId[BlockId["RedSand"] = 81] = "RedSand";
+    BlockId[BlockId["Terracotta"] = 82] = "Terracotta";
+    BlockId[BlockId["Blackstone"] = 83] = "Blackstone";
+    BlockId[BlockId["Basalt"] = 84] = "Basalt";
+    BlockId[BlockId["WarpedStem"] = 85] = "WarpedStem";
+    BlockId[BlockId["CrimsonStem"] = 86] = "CrimsonStem";
+    BlockId[BlockId["ChorusPlant"] = 87] = "ChorusPlant";
+    BlockId[BlockId["PackedIce"] = 88] = "PackedIce";
+    BlockId[BlockId["BlueIce"] = 89] = "BlueIce";
+    BlockId[BlockId["Mud"] = 90] = "Mud";
+    BlockId[BlockId["Sculk"] = 91] = "Sculk";
+    BlockId[BlockId["MossBlock"] = 92] = "MossBlock";
+    BlockId[BlockId["DripstoneBlock"] = 93] = "DripstoneBlock";
+    BlockId[BlockId["AzaleaLeaves"] = 94] = "AzaleaLeaves";
+    BlockId[BlockId["FloweringAzaleaLeaves"] = 95] = "FloweringAzaleaLeaves";
+    BlockId[BlockId["Door"] = 96] = "Door";
+    BlockId[BlockId["DoorOpen"] = 97] = "DoorOpen";
 })(BlockId || (BlockId = {}));
 /** Atlas tile ids (index into the atlas grid). */
 export var Tile;
@@ -231,6 +263,50 @@ export var Tile;
     Tile[Tile["Painting"] = 152] = "Painting";
     Tile[Tile["ItemFrame"] = 153] = "ItemFrame";
     Tile[Tile["Boat"] = 154] = "Boat";
+    // --- Biome expansion tiles ---
+    Tile[Tile["CherryLogSide"] = 156] = "CherryLogSide";
+    Tile[Tile["CherryLogTop"] = 157] = "CherryLogTop";
+    Tile[Tile["CherryLeaves"] = 158] = "CherryLeaves";
+    Tile[Tile["MangroveLogSide"] = 159] = "MangroveLogSide";
+    Tile[Tile["MangroveLogTop"] = 160] = "MangroveLogTop";
+    Tile[Tile["MangroveLeaves"] = 161] = "MangroveLeaves";
+    Tile[Tile["AcaciaLogSide"] = 162] = "AcaciaLogSide";
+    Tile[Tile["AcaciaLogTop"] = 163] = "AcaciaLogTop";
+    Tile[Tile["AcaciaLeaves"] = 164] = "AcaciaLeaves";
+    Tile[Tile["SpruceLogSide"] = 165] = "SpruceLogSide";
+    Tile[Tile["SpruceLogTop"] = 166] = "SpruceLogTop";
+    Tile[Tile["SpruceLeaves"] = 167] = "SpruceLeaves";
+    Tile[Tile["BirchLogSide"] = 168] = "BirchLogSide";
+    Tile[Tile["BirchLogTop"] = 169] = "BirchLogTop";
+    Tile[Tile["BirchLeaves"] = 170] = "BirchLeaves";
+    Tile[Tile["BambooBlockSide"] = 171] = "BambooBlockSide";
+    Tile[Tile["BambooBlockTop"] = 172] = "BambooBlockTop";
+    Tile[Tile["CocoaBlock"] = 173] = "CocoaBlock";
+    Tile[Tile["LilyPad"] = 174] = "LilyPad";
+    Tile[Tile["MyceliumSide"] = 175] = "MyceliumSide";
+    Tile[Tile["MyceliumTop"] = 176] = "MyceliumTop";
+    Tile[Tile["PodzolSide"] = 177] = "PodzolSide";
+    Tile[Tile["PodzolTop"] = 178] = "PodzolTop";
+    Tile[Tile["RedSand"] = 179] = "RedSand";
+    Tile[Tile["Terracotta"] = 180] = "Terracotta";
+    Tile[Tile["Blackstone"] = 181] = "Blackstone";
+    Tile[Tile["Basalt"] = 182] = "Basalt";
+    Tile[Tile["WarpedStemSide"] = 183] = "WarpedStemSide";
+    Tile[Tile["WarpedStemTop"] = 184] = "WarpedStemTop";
+    Tile[Tile["CrimsonStemSide"] = 185] = "CrimsonStemSide";
+    Tile[Tile["CrimsonStemTop"] = 186] = "CrimsonStemTop";
+    Tile[Tile["ChorusPlant"] = 187] = "ChorusPlant";
+    Tile[Tile["PackedIce"] = 188] = "PackedIce";
+    Tile[Tile["BlueIce"] = 189] = "BlueIce";
+    Tile[Tile["Mud"] = 190] = "Mud";
+    Tile[Tile["Sculk"] = 191] = "Sculk";
+    Tile[Tile["MossBlock"] = 192] = "MossBlock";
+    Tile[Tile["DripstoneBlock"] = 193] = "DripstoneBlock";
+    Tile[Tile["AzaleaLeaves"] = 194] = "AzaleaLeaves";
+    Tile[Tile["FloweringAzaleaLeaves"] = 195] = "FloweringAzaleaLeaves";
+    Tile[Tile["Door"] = 196] = "Door";
+    Tile[Tile["WaterBucket"] = 197] = "WaterBucket";
+    Tile[Tile["DoorOpen"] = 198] = "DoorOpen";
 })(Tile || (Tile = {}));
 function uniform(id, solid, opaque, tile) {
     return { id, solid, opaque, tiles: [tile, tile, tile, tile, tile, tile] };
@@ -360,6 +436,69 @@ const DEFS = {
     },
     [BlockId.Campfire]: uniform(BlockId.Campfire, true, true, Tile.Campfire),
     [BlockId.IronGolemBlock]: uniform(BlockId.IronGolemBlock, true, true, Tile.IronBlock),
+    // --- Biome expansion blocks ---
+    [BlockId.CherryLog]: {
+        id: BlockId.CherryLog, solid: true, opaque: true,
+        tiles: [Tile.CherryLogSide, Tile.CherryLogSide, Tile.CherryLogTop, Tile.CherryLogTop, Tile.CherryLogSide, Tile.CherryLogSide],
+    },
+    [BlockId.CherryLeaves]: uniform(BlockId.CherryLeaves, true, false, Tile.CherryLeaves),
+    [BlockId.MangroveLog]: {
+        id: BlockId.MangroveLog, solid: true, opaque: true,
+        tiles: [Tile.MangroveLogSide, Tile.MangroveLogSide, Tile.MangroveLogTop, Tile.MangroveLogTop, Tile.MangroveLogSide, Tile.MangroveLogSide],
+    },
+    [BlockId.MangroveLeaves]: uniform(BlockId.MangroveLeaves, true, false, Tile.MangroveLeaves),
+    [BlockId.AcaciaLog]: {
+        id: BlockId.AcaciaLog, solid: true, opaque: true,
+        tiles: [Tile.AcaciaLogSide, Tile.AcaciaLogSide, Tile.AcaciaLogTop, Tile.AcaciaLogTop, Tile.AcaciaLogSide, Tile.AcaciaLogSide],
+    },
+    [BlockId.AcaciaLeaves]: uniform(BlockId.AcaciaLeaves, true, false, Tile.AcaciaLeaves),
+    [BlockId.SpruceLog]: {
+        id: BlockId.SpruceLog, solid: true, opaque: true,
+        tiles: [Tile.SpruceLogSide, Tile.SpruceLogSide, Tile.SpruceLogTop, Tile.SpruceLogTop, Tile.SpruceLogSide, Tile.SpruceLogSide],
+    },
+    [BlockId.SpruceLeaves]: uniform(BlockId.SpruceLeaves, true, false, Tile.SpruceLeaves),
+    [BlockId.BirchLog]: {
+        id: BlockId.BirchLog, solid: true, opaque: true,
+        tiles: [Tile.BirchLogSide, Tile.BirchLogSide, Tile.BirchLogTop, Tile.BirchLogTop, Tile.BirchLogSide, Tile.BirchLogSide],
+    },
+    [BlockId.BirchLeaves]: uniform(BlockId.BirchLeaves, true, false, Tile.BirchLeaves),
+    [BlockId.BambooBlock]: {
+        id: BlockId.BambooBlock, solid: true, opaque: true,
+        tiles: [Tile.BambooBlockSide, Tile.BambooBlockSide, Tile.BambooBlockTop, Tile.BambooBlockTop, Tile.BambooBlockSide, Tile.BambooBlockSide],
+    },
+    [BlockId.CocoaBlock]: uniform(BlockId.CocoaBlock, true, true, Tile.CocoaBlock),
+    [BlockId.LilyPad]: uniform(BlockId.LilyPad, false, false, Tile.LilyPad),
+    [BlockId.Mycelium]: {
+        id: BlockId.Mycelium, solid: true, opaque: true,
+        tiles: [Tile.MyceliumSide, Tile.MyceliumSide, Tile.Dirt, Tile.MyceliumTop, Tile.MyceliumSide, Tile.MyceliumSide],
+    },
+    [BlockId.Podzol]: {
+        id: BlockId.Podzol, solid: true, opaque: true,
+        tiles: [Tile.PodzolSide, Tile.PodzolSide, Tile.Dirt, Tile.PodzolTop, Tile.PodzolSide, Tile.PodzolSide],
+    },
+    [BlockId.RedSand]: uniform(BlockId.RedSand, true, true, Tile.RedSand),
+    [BlockId.Terracotta]: uniform(BlockId.Terracotta, true, true, Tile.Terracotta),
+    [BlockId.Blackstone]: uniform(BlockId.Blackstone, true, true, Tile.Blackstone),
+    [BlockId.Basalt]: uniform(BlockId.Basalt, true, true, Tile.Basalt),
+    [BlockId.WarpedStem]: {
+        id: BlockId.WarpedStem, solid: true, opaque: true,
+        tiles: [Tile.WarpedStemSide, Tile.WarpedStemSide, Tile.WarpedStemTop, Tile.WarpedStemTop, Tile.WarpedStemSide, Tile.WarpedStemSide],
+    },
+    [BlockId.CrimsonStem]: {
+        id: BlockId.CrimsonStem, solid: true, opaque: true,
+        tiles: [Tile.CrimsonStemSide, Tile.CrimsonStemSide, Tile.CrimsonStemTop, Tile.CrimsonStemTop, Tile.CrimsonStemSide, Tile.CrimsonStemSide],
+    },
+    [BlockId.ChorusPlant]: uniform(BlockId.ChorusPlant, true, true, Tile.ChorusPlant),
+    [BlockId.PackedIce]: uniform(BlockId.PackedIce, true, true, Tile.PackedIce),
+    [BlockId.BlueIce]: uniform(BlockId.BlueIce, true, false, Tile.BlueIce),
+    [BlockId.Mud]: uniform(BlockId.Mud, true, true, Tile.Mud),
+    [BlockId.Sculk]: uniform(BlockId.Sculk, true, true, Tile.Sculk),
+    [BlockId.MossBlock]: uniform(BlockId.MossBlock, true, true, Tile.MossBlock),
+    [BlockId.DripstoneBlock]: uniform(BlockId.DripstoneBlock, true, true, Tile.DripstoneBlock),
+    [BlockId.AzaleaLeaves]: uniform(BlockId.AzaleaLeaves, true, false, Tile.AzaleaLeaves),
+    [BlockId.FloweringAzaleaLeaves]: uniform(BlockId.FloweringAzaleaLeaves, true, false, Tile.FloweringAzaleaLeaves),
+    [BlockId.Door]: uniform(BlockId.Door, true, false, Tile.Door),
+    [BlockId.DoorOpen]: uniform(BlockId.DoorOpen, false, false, Tile.DoorOpen),
 };
 export class BlockRegistry {
     get(id) {

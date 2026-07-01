@@ -1,11 +1,12 @@
 import { MobType, MobState, MOB_DATA } from './mob.js';
-import { moveBody } from '../player/physics.js';
+import { moveBody, PLAYER_HALF, PLAYER_HEIGHT } from '../player/physics.js';
 const GRAVITY = 28;
 const JUMP = 8;
 const TERMINAL = 50;
 export function updateMob(mob, dt, player, isSolid, rng = Math.random) {
     const data = MOB_DATA[mob.type];
     mob.attackCooldown = Math.max(0, mob.attackCooldown - dt);
+    mob.contactCooldown = Math.max(0, (mob.contactCooldown || 0) - dt);
     mob.fleeTimer = Math.max(0, mob.fleeTimer - dt);
     mob.hurtFlash = Math.max(0, mob.hurtFlash - dt);
     mob.stateTimer -= dt;
@@ -113,5 +114,15 @@ export function updateMob(mob, dt, player, isSolid, rng = Math.random) {
     mob.vy = Math.max(mob.vy - GRAVITY * dt, -TERMINAL);
     const res = moveBody(mob, dt, isSolid, data.half, data.height);
     mob.onGround = res.onGround;
+    // Contact damage: deal damage when mob AABB overlaps player AABB
+    if (data.attackDamage > 0 && mob.contactCooldown <= 0) {
+        const overlapX = Math.abs(mob.x - player.x) < PLAYER_HALF + data.half;
+        const overlapZ = Math.abs(mob.z - player.z) < PLAYER_HALF + data.half;
+        const overlapY = mob.y < player.y + PLAYER_HEIGHT && mob.y + data.height > player.y;
+        if (overlapX && overlapZ && overlapY) {
+            damage = data.attackDamage;
+            mob.contactCooldown = 0.5;
+        }
+    }
     return damage;
 }
